@@ -1,0 +1,32 @@
+---
+import Media from '../Media.astro';
+
+const { tag, title, excerpt, url, logo, logo_alt, cta_label = 'Lire' } = Astro.props;
+---
+
+<div class="container press-wrap">
+  <a class="card--press press-card" href={url} target="_blank" rel="noopener">
+    <div class="press-card__body">
+      {tag && <p class="press-card__tag">{tag}</p>}
+      <h2 class="press-card__title">{title}</h2>
+      {excerpt && <p class="press-card__excerpt">{excerpt}</p>}
+    </div>
+    <div class="press-card__aside">
+      {logo && (
+        <Media
+          asset={logo}
+          alt={logo_alt}
+          widths={[160, 320]}
+          sizes="120px"
+          width={240}
+          height={240}
+          fit="contain"
+          fallback="png"
+          quality={84}
+          class="press-card__logo"
+        />
+      )}
+      <span class="press-card__cta">{cta_label} <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</div>

@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page introuvable - Auraia Studio" description="La page demandée n’existe pas ou a été déplacée.">
+  <section class="section not-found">
+    <div class="container">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Cette page n’existe pas.</h1>
+      <p class="lead">Le lien est peut-être ancien, ou la page a changé de place.</p>
+      <a class="btn btn--primary" href="/">
+        <span class="btn__hover">
+          <span class="btn__bg is--hover"></span>
+          <span class="btn__inner"><span class="btn__text">Retour à l’accueil</span></span>
+        </span>
+        <span class="btn__default" aria-hidden="true">
+          <span class="btn__bg is--default"></span>
+          <span class="btn__inner"><span class="btn__text">Retour à l’accueil</span></span>
+        </span>
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,114 @@
+---
+import Media from '../Media.astro';
+import { renderMarkdown } from '../../lib/storyblok.js';
+
+const { intro, categories = [] } = Astro.props;
+const isExternal = (url) => /^https?:\/\//.test(url || '');
+---
+
+<section class="section portfolio-section">
+  <div class="container">
+    {intro && <div class="prose portfolio__intro" set:html={renderMarkdown(intro)} />}
+
+    {categories.map((category) => (
+      <section class="portfolio-category" id={category.anchor}>
+        <header class="portfolio-category__head">
+          {category.icon && (
+            <Media
+              asset={category.icon}
+              alt=""
+              widths={[80, 160]}
+              sizes="64px"
+              width={128}
+              height={128}
+              fit="contain"
+              fallback="png"
+              quality={84}
+              class="portfolio-category__icon"
+            />
+          )}
+          <div>
+            <h2>{category.title}</h2>
+            {category.intro && <div class="prose" set:html={renderMarkdown(category.intro)} />}
+          </div>
+        </header>
+
+        <div class="projects">
+          {category.projects.map((project) => {
+            const count = project.images?.length || 0;
+            const layout = count === 1 ? 'one' : count === 2 ? 'two' : 'three';
+            const sizes =
+              count === 1
+                ? '(min-width: 1240px) 1200px, 100vw'
+                : count === 2
+                  ? '(min-width: 1240px) 580px, (min-width: 900px) 50vw, 100vw'
+                  : '(min-width: 1240px) 390px, (min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw';
+            return (
+              <article class="project">
+                {count > 0 && (
+                  <div class:list={['project__images', `project__images--${layout}`]}>
+                    {project.images.map((image) => (
+                      <figure class="project__media">
+                        <Media
+                          asset={image}
+                          alt={image.alt}
+                          widths={[400, 700, 1000, 1400]}
+                          sizes={sizes}
+                          width={layout === 'one' ? 1600 : 1200}
+                          height={layout === 'one' ? 900 : 1200}
+                          fit="cover"
+                          quality={78}
+                          class="project__img"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                )}
+
+                <div class="project__head">
+                  <h3>{project.name}</h3>
+                  {project.intro && <div class="prose project__intro" set:html={renderMarkdown(project.intro)} />}
+                  {project.url && (
+                    <a
+                      class="link-arrow project__link"
+                      href={project.url}
+                      target={isExternal(project.url) ? '_blank' : undefined}
+                      rel={isExternal(project.url) ? 'noopener' : undefined}
+                    >
+                      {project.url_label || 'Voir le site'}
+                    </a>
+                  )}
+                </div>
+
+                {(project.axis || project.intentions || project.choices) && (
+                  <div class="project__notes">
+                    {project.axis && (
+                      <div class="project__note">
+                        <h4>Axe créatif</h4>
+                        <div class="prose" set:html={renderMarkdown(project.axis)} />
+                      </div>
+                    )}
+                    {project.intentions && (
+                      <div class="project__note">
+                        <h4>{project.intentions_label || 'Intentions & références'}</h4>
+                        <div class="prose" set:html={renderMarkdown(project.intentions)} />
+                      </div>
+                    )}
+                    {project.choices && (
+                      <div class="project__note">
+                        <h4>{project.choices_label || 'Choix graphiques'}</h4>
+                        <div class="prose" set:html={renderMarkdown(project.choices)} />
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {project.body && <div class="prose project__body" set:html={renderMarkdown(project.body)} />}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>

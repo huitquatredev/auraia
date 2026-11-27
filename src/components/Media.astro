@@ -1,0 +1,71 @@
+---
+import { assetUrl, assetSrcset } from '../lib/storyblok.js';
+
+const {
+  asset,
+  alt,
+  widths = [400, 800, 1200],
+  sizes = '100vw',
+  width = 1200,
+  height = 800,
+  fit = 'cover',
+  class: imgClass = '',
+  pictureClass = '',
+  loading = 'lazy',
+  priority = false,
+  quality = 78,
+  fallback = 'jpeg',
+} = Astro.props;
+
+const file = typeof asset === 'string' ? { filename: asset, alt: '' } : asset;
+const safeWidths = [...new Set(widths.filter((w) => w > 0))].sort((a, b) => a - b);
+const largest = safeWidths.at(-1) ?? width;
+const isVector = file?.filename?.match(/\.(svg|gif)(\?|$)/i);
+const fallbackType = fallback === 'png' ? 'image/png' : 'image/jpeg';
+const altText = alt ?? file?.alt ?? '';
+const imgSrc = isVector ? file.filename : assetUrl(file, largest, fallback, quality);
+const imgSrcset = isVector ? undefined : assetSrcset(file, safeWidths, fallback, quality);
+const pictureAttrs = pictureClass ? { class: pictureClass } : {};
+---
+
+{file?.filename && (
+  isVector ? (
+    <img
+      src={imgSrc}
+      alt={altText}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : loading}
+      decoding="async"
+      fetchpriority={priority ? 'high' : undefined}
+      class={imgClass}
+      style={`object-fit:${fit}`}
+    />
+  ) : (
+    <picture {...pictureAttrs}>
+      <source
+        type="image/avif"
+        srcset={assetSrcset(file, safeWidths, 'avif', quality)}
+        sizes={sizes}
+      />
+      <source
+        type="image/webp"
+        srcset={assetSrcset(file, safeWidths, 'webp', quality)}
+        sizes={sizes}
+      />
+      <img
+        src={imgSrc}
+        srcset={imgSrcset}
+        sizes={sizes}
+        alt={altText}
+        width={width}
+        height={height}
+        loading={priority ? 'eager' : loading}
+        decoding="async"
+        fetchpriority={priority ? 'high' : undefined}
+        class={imgClass}
+        style={`object-fit:${fit}`}
+      />
+    </picture>
+  )
+)}

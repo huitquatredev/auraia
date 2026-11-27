@@ -1,0 +1,141 @@
+# Auraia Studio
+
+Site vitrine du studio Auraia — Astro (composants vanilla), contenu dans
+Storyblok, images optimisées par le Storyblok Image Service, déploiement Vercel.
+
+## Stack
+
+- **Astro 7** en sortie statique, aucun framework UI.
+- **Storyblok** : espace `auraia` (`296861176449589`). Cinq pages, un modèle
+  de blocs, 40 médias.
+- **Image Service Storyblok** : AVIF, WebP et JPEG générés à la demande, en
+  plusieurs largeurs, avec `srcset` et `sizes`.
+- **Vercel** : build statique, en-têtes de sécurité, cache immuable des assets.
+- Le design system est dans `design-system/` ; le site en reprend les tokens,
+  composants et le grain.
+
+## Démarrage
+
+```bash
+npm install
+cp .env.example .env
+# Renseigner STORYBLOK_TOKEN (Content Delivery API, lecture seule)
+npm run dev
+```
+
+Le site est sur `http://localhost:4321`.
+
+En développement, l'API Storyblok est interrogée en `version=draft` : les
+modifications non publiées sont visibles. En production, `version=published`.
+
+## Comment le contenu vit dans Storyblok
+
+Un seul type de contenu racine, `page`, avec un champ `body` en blocs :
+
+| Bloc | Usage |
+| --- | --- |
+| `hero` | En-tête d'accueil (dégradé) ou de page (papier, portrait) |
+| `text_section` | Titre, texte Markdown, CTA |
+| `services` + `service` | Cartes de la home ou liste détaillée |
+| `split` + image | Portrait + texte, ou décor |
+| `press` | Encart chronique |
+| `testimonials` + `testimonial` | Trois recommandations clientes |
+| `cta` | Bandeau d'appel avec feuillage |
+| `portfolio` + `portfolio_category` + `project` | Réalisations |
+| `engagements` + `engagement` | Cinq engagements du studio |
+| `contact_form` | Champs et libellés du formulaire |
+
+Les textes longs sont en **Markdown**, ce qui les rend simples à éditer dans
+Storyblok. Les liens sont des champs texte (URL + libellé), les images des
+champs `asset` ou `multiasset`.
+
+Le rendu est dans `src/components/blocks/`. `Blocks.astro` fait la
+correspondance entre le nom du bloc Storyblok et le composant Astro.
+
+## Images
+
+`Media.astro` transforme une URL d'asset Storyblok en :
+
+```html
+<picture>
+  <source type="image/avif" srcset="…/m/400x0/filters:format(avif):quality(78) 400w, …" sizes="…">
+  <source type="image/webp" srcset="…" sizes="…">
+  <img src="…/m/1400x0/filters:format(jpeg):quality(78)" srcset="…" sizes="…" width height loading="lazy">
+</picture>
+```
+
+- Les largeurs sont définies par usage (`widths`), les tailles d'affichage par
+  `sizes`.
+- Le format de repli est le JPEG, ou le PNG pour les visuels à transparence
+  (icônes, feuillages).
+- Le héros est en `loading="eager"` + `fetchpriority="high"`.
+- Tous les médias sont stockés dans Storyblok ; ajouter une image dans
+  l'éditeur suffit, aucune commande de build n'est nécessaire.
+
+## Seed local (optionnel)
+
+Les scripts de `seed/` permettent de rejouer la migration depuis le site
+WordPress. Ils nécessitent le **Management API token** (local uniquement, ne
+jamais le déployer) :
+
+```bash
+# .env
+STORYBLOK_SPACE_ID=296861176449589
+STORYBLOK_MANAGEMENT_TOKEN=sb_pat_…
+
+npm run seed:images    # télécharge et normalise les originaux dans seed/cache
+npm run seed:assets    # upload dans Storyblok (idempotent)
+npm run seed:schema    # crée / met à jour les composants
+npm run seed:content   # crée / met à jour et publie les 5 pages
+```
+
+`seed/images.json` documente chaque image (URL source, alt, largeur maximale).
+`seed/cache/storyblok-assets.json` conserve la correspondance clé → asset
+Storyblok pour éviter les doublons.
+
+## Déploiement Vercel
+
+1. Pousser le projet sur un dépôt Git, l'importer dans Vercel.
+2. Ajouter la variable d'environnement **`STORYBLOK_TOKEN`** (token public de
+   l'espace, lecture seule).
+3. Build : `npm run build`, sortie : `dist` (déjà dans `vercel.json`).
+4. Dans Storyblok, ajouter un webhook sur `story.published` vers un
+   **Deploy Hook Vercel** pour reconstruire le site à chaque publication.
+   Le site étant statique, c'est ce qui rend les modifications visibles.
+5. Rattacher le domaine `auraiastudio.fr`.
+
+## Points à valider
+
+- **Hébergement** : la carte « Hébergement statique » a été réécrite pour
+  Vercel. L'ancienne mention O2Switch / 94 % d'énergie décarbonée n'est plus
+  exacte et a été retirée. À valider avec Aurore.
+- **Formulaire de contact** : il n'y a pas de backend. Le formulaire ouvre le
+  logiciel de messagerie avec le destinataire, l'objet et le message
+  pré-remplis (`contact@auraiastudio.fr`, modifiable dans Storyblok). Pour un
+  envoi direct, brancher un endpoint (Resend, Postmark, etc.) et remplacer le
+  handler dans `Layout.astro`.
+- **Cookies** : aucun script de mesure d'audience ni de publicité n'est chargé.
+  La bannière Complianz de l'ancien site n'a donc pas été reprise.
+- **Images** : les originaux ont été normalisés (max 1600–2000 px, JPEG/PNG/WebP)
+  avant upload. L'Image Service génère les variantes AVIF/WebP/JPEG.
+- **SEO** : titres, descriptions, canonical, Open Graph, JSON-LD
+  `ProfessionalService`, sitemap et `robots.txt` sont en place. Les textes SEO
+  sont éditables dans chaque page Storyblok.
+
+## Structure
+
+```
+src/
+  components/
+    Button.astro        # bouton Osmo 097 adapté à la palette
+    Media.astro         # <picture> AVIF/WebP/JPEG + srcset
+    Block.astro         # routage des blocs
+    Blocks.astro
+    blocks/             # Hero, Services, Split, Portfolio, etc.
+  layouts/Layout.astro  # SEO, header, footer, menu mobile, formulaire
+  lib/storyblok.js      # Content API v2, Markdown, URLs Image Service
+  styles/               # tokens, composants, styles du site
+  pages/                # index, [slug], 404
+design-system/          # système Aura (tokens, composants, preview)
+seed/                   # migration WordPress → Storyblok
+```

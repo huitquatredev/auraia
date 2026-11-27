@@ -1,0 +1,205 @@
+---
+import '../styles/tokens.css';
+import '../styles/components.css';
+import '../styles/site.css';
+
+const {
+  title = 'Auraia Studio — graphisme & communication durable',
+  description = 'Auraia Studio accompagne les marques engagées avec une direction artistique et une communication éco-conçue, cohérente et porteuse de sens.',
+  ogImage,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const nav = [
+  { label: 'Accompagnements', href: '/accompagnements/' },
+  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'À propos', href: '/a-propos/' },
+  { label: 'Contact', href: '/contact/' },
+];
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href) => path === href.replace(/\/+$/, '') || (href !== '/' && path.startsWith(href));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Auraia Studio',
+  url: 'https://auraiastudio.fr',
+  logo: 'https://auraiastudio.fr/images/logo-auraia.jpg',
+  description:
+    'Studio de direction artistique et de design graphique engagé dans une pratique plus consciente, lucide et humaine de la création.',
+  founder: { '@type': 'Person', name: 'Aurore Mortier' },
+  areaServed: 'France',
+  sameAs: [
+    'https://www.instagram.com/auraia.studio/',
+    'https://www.linkedin.com/in/mortieraurore/',
+    'https://www.facebook.com/auraiastudio',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Auraia Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:alt" content="Auraia Studio" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <link rel="icon" href="/icons/favicon-32.jpg" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.jpg" />
+    <link rel="preload" href="/fonts/Nohemi-Regular.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/Nohemi-SemiBold.woff" as="font" type="font/woff" crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/" aria-label="Auraia Studio — accueil">
+          <img
+            src="/images/logo-auraia.jpg"
+            alt="Auraia — graphisme & communication durable"
+            width="560"
+            height="160"
+          />
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Ouvrir le menu"
+          data-nav-toggle
+        >
+          <span class="nav-toggle__label">Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="site-nav__meta">
+            <a href="https://www.instagram.com/auraia.studio/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.linkedin.com/in/mortieraurore/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.facebook.com/auraiastudio" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="site-footer grain grain--soft">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-mark" href="/" aria-label="Auraia Studio — accueil">Auraia</a>
+            <p class="footer-tagline">graphisme &amp; communication durable</p>
+            <p class="footer-intro">
+              Studio de direction artistique et de design graphique engagé
+              dans une pratique plus consciente du vivant.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <p class="eyebrow">Le studio</p>
+            <ul>
+              {nav.map((item) => (
+                <li><a href={item.href}>{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <p class="eyebrow">Rester en lien</p>
+            <ul>
+              <li><a href="https://www.instagram.com/auraia.studio/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://www.linkedin.com/in/mortieraurore/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.facebook.com/auraiastudio" target="_blank" rel="noopener">Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 Auraia Studio</span>
+          <span>Site éco-conçu · Astro &amp; Storyblok</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('[data-nav-toggle]');
+      const navPanel = document.querySelector('[data-nav]');
+      const label = toggle?.querySelector('.nav-toggle__label');
+
+      function setNav(open) {
+        if (!toggle || !navPanel) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        document.documentElement.classList.toggle('nav-open', open);
+        if (label) label.textContent = open ? 'Fermer' : 'Menu';
+      }
+
+      toggle?.addEventListener('click', () => {
+        setNav(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      navPanel?.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setNav(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setNav(false);
+      });
+
+      const form = document.querySelector('[data-contact-form]');
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        if (String(data.get('company') || '').trim()) return;
+        const recipient = form.dataset.recipient || 'contact@auraiastudio.fr';
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const subject = String(data.get('subject') || 'Contact depuis le site').trim();
+        const message = String(data.get('message') || '').trim();
+        const body = [
+          `Nom : ${name}`,
+          `E-mail : ${email}`,
+          '',
+          message,
+        ].join('\n');
+        const status = form.querySelector('[data-form-status]');
+        if (status) status.textContent = 'Votre logiciel de messagerie va s’ouvrir…';
+        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(`[Auraia] ${subject}`)}&body=${encodeURIComponent(body)}`;
+      });
+    </script>
+  </body>
+</html>

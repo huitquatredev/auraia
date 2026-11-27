@@ -1,0 +1,334 @@
+/* ============================================================
+   AURAIA — Système Aura · Feuille de tokens
+   v1.0 — novembre 2026
+   Source : palette, typographie et mesures relevées sur
+   auraiastudio.fr, consolidées en un système unique.
+   ============================================================ */
+
+/* ---------- Polices ---------- */
+/* Nohemi : voix du studio (titres, navigation, interface). */
+@font-face {
+  font-family: "Nohemi";
+  src: url("/fonts/Nohemi-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nohemi";
+  src: url("/fonts/Nohemi-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Gambetta : voix éditoriale (chapeaux, citations, récits). */
+@font-face {
+  font-family: "Gambetta";
+  src: url("/fonts/Gambetta-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gambetta";
+  src: url("/fonts/Gambetta-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ==========================================================
+     1. COULEURS DE MARQUE
+     Cinq teintes, directement issues du logotype.
+     ========================================================== */
+  --auraia-orange: #fd8851;        /* accent, chaleur, signal */
+  --auraia-orange-deep: #e5723d;   /* orange utilisable en texte large */
+  --auraia-gold: #e3af64;          /* lumière, matière, secondaire */
+  --auraia-ciel: #93b4e8;          /* surfaces douces, respiration */
+  --auraia-ciel-light: #c9dcf7;    /* texte d'accent sur fond nuit */
+  --auraia-indigo: #516ac8;        /* lien, action secondaire */
+  --auraia-nuit: #26428b;          /* ancrage, pied de page, aplats sombres */
+
+  /* ==========================================================
+     2. NEUTRES
+     Un blanc chaud plutôt qu'un blanc clinique : le papier.
+     ========================================================== */
+  --auraia-ink: #1f1f1f;           /* encre principale */
+  --auraia-ink-soft: #4a4843;      /* texte courant secondaire */
+  --auraia-muted: #6b6862;         /* légendes, métadonnées */
+  --auraia-paper: #fbf8f4;         /* fond général */
+  --auraia-surface: #ffffff;       /* cartes, champs, surfaces hautes */
+  --auraia-line: #e7e1d8;          /* filets et séparateurs */
+  --auraia-line-strong: #d6cec2;   /* bordures au focus / actives */
+
+  /* Teintes claires dérivées (aplats, étiquettes, survols) */
+  --auraia-tint-orange: #fde3d4;
+  --auraia-tint-gold: #f6e3c8;
+  --auraia-tint-ciel: #e3ecf9;
+  --auraia-tint-nuit: #e4e8f3;
+
+  /* ==========================================================
+     3. RÔLES SÉMANTIQUES
+     Toujours utiliser les rôles dans les composants,
+     jamais les couleurs brutes.
+     ========================================================== */
+  --color-bg: var(--auraia-paper);
+  --color-bg-raised: var(--auraia-surface);
+  --color-bg-inverse: var(--auraia-nuit);
+  --color-bg-accent: var(--auraia-ciel);
+
+  --color-text: var(--auraia-ink);
+  --color-text-soft: var(--auraia-ink-soft);
+  --color-text-muted: var(--auraia-muted);
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-soft: rgb(255 255 255 / 0.78);
+
+  --color-accent: var(--auraia-orange);
+  --color-accent-hover: var(--auraia-orange-deep);
+  --color-link: var(--auraia-indigo);
+  --color-link-hover: var(--auraia-nuit);
+  --color-border: var(--auraia-line);
+  --color-border-strong: var(--auraia-line-strong);
+  --color-focus: var(--auraia-ciel);
+
+  /* Sémantique fonctionnelle (rare, jamais décorative) */
+  --color-success: #3c7a5b;
+  --color-warning: var(--auraia-gold);
+  --color-error: #b3452f;
+
+  /* ==========================================================
+     4. DÉGRADÉ SIGNATURE « AURA »
+     Repris du logotype et du visuel de couverture.
+     Usage : 1 fois par écran maximum.
+     ========================================================== */
+  --gradient-aura: linear-gradient(
+    100deg,
+    #fd8851 0%,
+    #f2a25c 20%,
+    #e3af64 38%,
+    #c9c2b6 62%,
+    #93b4e8 100%
+  );
+  --gradient-aura-soft: linear-gradient(
+    100deg,
+    #fde3d4 0%,
+    #f6e3c8 34%,
+    #efebe4 58%,
+    #dce8fa 100%
+  );
+  --gradient-aura-veil: linear-gradient(
+    180deg,
+    rgb(31 31 31 / 0) 40%,
+    rgb(31 31 31 / 0.55) 100%
+  );
+
+  /* ==========================================================
+     5. TYPOGRAPHIE
+     ========================================================== */
+  --font-sans: "Nohemi", "General Sans", system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Gambetta", Georgia, "Times New Roman", serif;
+
+  --text-display: clamp(2.75rem, 5.5vw, 4.25rem);
+  --text-h1: clamp(2rem, 3.6vw, 2.75rem);
+  --text-h2: clamp(1.625rem, 2.8vw, 2.125rem);
+  --text-h3: 1.3125rem;
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-caption: 0.8125rem;
+  --text-micro: 0.6875rem;
+
+  --leading-display: 1.02;
+  --leading-heading: 1.14;
+  --leading-body: 1.7;
+  --leading-tight: 1.4;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-caps: 0.14em;
+  --tracking-nav: 0.02em;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+
+  --measure: 66ch;          /* largeur de lecture confortable */
+  --measure-narrow: 52ch;   /* chapeaux, colonnes étroites */
+
+  /* ==========================================================
+     6. ESPACEMENT — base 4 px
+     ========================================================== */
+  --space-3xs: 0.25rem;   /*  4 */
+  --space-2xs: 0.5rem;    /*  8 */
+  --space-xs: 0.75rem;    /* 12 */
+  --space-s: 1rem;        /* 16 */
+  --space-m: 1.5rem;      /* 24 */
+  --space-l: 2rem;        /* 32 */
+  --space-xl: 3rem;       /* 48 */
+  --space-2xl: 4rem;      /* 64 */
+  --space-3xl: 6rem;      /* 96 */
+  --space-4xl: 8rem;      /* 128 */
+
+  --section-y: clamp(4rem, 8vw, 8rem);
+  --section-y-tight: clamp(3rem, 5vw, 4.5rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --indent-editorial: clamp(0rem, 7vw, 7.5rem);
+
+  /* ==========================================================
+     7. GRILLE & CONTENEURS
+     ========================================================== */
+  --container: 1200px;
+  --container-wide: 1400px;
+  --container-narrow: 780px;
+  --grid-columns: 12;
+  --grid-gap: var(--space-l);
+
+  /* ==========================================================
+     8. RAYONS
+     20 px sur les cartes et médias : la signature du site.
+     ========================================================== */
+  --radius-xs: 4px;
+  --radius-s: 12px;
+  --radius-m: 20px;   /* cartes, images, blocs */
+  --radius-l: 28px;
+  --radius-pill: 999px;
+
+  /* ==========================================================
+     9. OMBRES — teintées de bleu nuit, jamais noires
+     ========================================================== */
+  --shadow-s: 0 1px 2px rgb(38 66 139 / 0.06);
+  --shadow-m: 0 2px 16px rgb(38 66 139 / 0.07);
+  --shadow-l: 0 10px 36px rgb(38 66 139 / 0.13);
+  --shadow-focus: 0 0 0 3px rgb(147 180 232 / 0.55);
+
+  /* ==========================================================
+     10. FILETS & DÉCOR
+     ========================================================== */
+  --border-hairline: 1px solid var(--color-border);
+  --border-accent: 1px solid rgb(253 136 81 / 0.45);
+  --border-accent-strong: 1px solid var(--auraia-orange);
+
+  /* ==========================================================
+     11. MOUVEMENT — court, discret, désactivable
+     ========================================================== */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-strong: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+  --duration-reveal: 550ms;   /* ouverture du bouton */
+  --duration-focus: 300ms;
+  --lift: -2px;   /* seule amplification autorisée au survol */
+
+  /* ==========================================================
+     12. GRAIN
+     Une seule texture SVG, répétée par le navigateur : aucune
+     image, aucun poids supplémentaire. Deux échelles, trois
+     intensités, trois modes de fusion.
+     ========================================================== */
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-image-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-size: 160px;
+  --grain-size-coarse: 260px;
+  --grain-opacity: 0.25;
+  --grain-blend: soft-light;
+
+  /* ==========================================================
+     13. COUCHES
+     ========================================================== */
+  --z-grain: -1;
+  --z-decor: 0;
+  --z-content: 10;
+  --z-header: 100;
+  --z-overlay: 500;
+  --z-modal: 1000;
+}
+
+/* ============================================================
+   BASE TYPOGRAPHIQUE
+   ============================================================ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  letter-spacing: var(--tracking-display);
+}
+
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+strong { font-weight: var(--weight-semibold); }
+
+::selection {
+  background: var(--auraia-tint-ciel);
+  color: var(--auraia-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--auraia-nuit);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

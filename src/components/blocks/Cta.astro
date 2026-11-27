@@ -1,0 +1,43 @@
+---
+import Button from '../Button.astro';
+import { renderMarkdown, assetUrl } from '../../lib/storyblok.js';
+
+const {
+  eyebrow,
+  heading,
+  body,
+  primary_label,
+  primary_url,
+  secondary_label,
+  secondary_url,
+  tone = 'nuit',
+  decor,
+} = Astro.props;
+
+const decorSrc = decor?.filename ? assetUrl(decor, 900, 'webp', 82) : '';
+---
+
+<section class="section cta-section">
+  <div class="container">
+    <div class:list={['cta-band', 'grain', 'grain--soft', tone === 'ciel' && 'cta-band--ciel']}>
+      {decorSrc && (
+        <img
+          class="cta-band__decor"
+          src={decorSrc}
+          alt=""
+          width="590"
+          height="573"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      {heading && <h2>{heading}</h2>}
+      {body && <div class="prose cta-band__body" set:html={renderMarkdown(body)} />}
+      <div class="btn-row cta-band__actions">
+        {primary_label && <Button href={primary_url} label={primary_label} variant="primary" />}
+        {secondary_label && <Button href={secondary_url} label={secondary_label} variant="ghost" />}
+      </div>
+    </div>
+  </div>
+</section>

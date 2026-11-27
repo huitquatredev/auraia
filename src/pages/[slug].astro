@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Blocks from '../components/Blocks.astro';
+import { getStories, ogImageUrl } from '../lib/storyblok.js';
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return stories
+    .filter((story) => story.content?.component === 'page' && story.slug !== 'home')
+    .map((story) => ({
+      params: { slug: story.slug },
+      props: { story },
+    }));
+}
+
+const { story } = Astro.props;
+const content = story.content;
+---
+
+<Layout
+  title={content.seo_title || `${story.name} - Auraia Studio`}
+  description={content.seo_description}
+  ogImage={ogImageUrl(content.og_image)}
+>
+  <Blocks blocks={content.body} />
+</Layout>

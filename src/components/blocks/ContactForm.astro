@@ -1,0 +1,62 @@
+---
+import Button from '../Button.astro';
+import { renderMarkdown } from '../../lib/storyblok.js';
+
+const {
+  name_label = 'Votre nom',
+  email_label = 'Votre e-mail',
+  subject_label = 'Objet',
+  message_label = 'Votre message',
+  submit_label = 'Envoyer le message',
+  hint = 'Réponse sous 48 h, sans engagement.',
+  recipient = 'contact@auraiastudio.fr',
+  note = '',
+} = Astro.props;
+---
+
+<section class="section contact-form-section">
+  <div class="container">
+    <form
+      class="form contact-form"
+      action={`mailto:${recipient}`}
+      method="post"
+      enctype="text/plain"
+      data-contact-form
+      data-recipient={recipient}
+    >
+      <div class="field-grid">
+        <div class="field">
+          <label for="contact-name">{name_label}</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="contact-email">{email_label}</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contact-subject">{subject_label}</label>
+        <input id="contact-subject" name="subject" type="text" required />
+      </div>
+
+      <div class="field">
+        <label for="contact-message">{message_label}</label>
+        <textarea id="contact-message" name="message" rows="8" required></textarea>
+        {hint && <span class="field__hint" id="contact-hint">{hint}</span>}
+      </div>
+
+      <div class="contact-form__honeypot" aria-hidden="true">
+        <label for="contact-company">Société</label>
+        <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="contact-form__actions">
+        <Button as="button" type="submit" label={submit_label} variant="primary" />
+        <p class="contact-form__status" role="status" aria-live="polite" data-form-status></p>
+      </div>
+
+      {note && <div class="prose contact-form__note" set:html={renderMarkdown(note)} />}
+    </form>
+  </div>
+</section>

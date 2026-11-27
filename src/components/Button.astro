@@ -1,0 +1,30 @@
+---
+const {
+  href = '#',
+  label,
+  variant = 'primary',
+  as = 'a',
+  type = 'button',
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+const Tag = as === 'button' ? 'button' : 'a';
+const classes = ['btn', `btn--${variant}`, className].filter(Boolean).join(' ');
+---
+
+<Tag
+  class={classes}
+  href={as === 'a' ? href : undefined}
+  type={as === 'button' ? type : undefined}
+  aria-label={ariaLabel}
+>
+  <span class="btn__hover">
+    <span class="btn__bg is--hover"></span>
+    <span class="btn__inner"><span class="btn__text">{label}</span></span>
+  </span>
+  <span class="btn__default" aria-hidden="true">
+    <span class="btn__bg is--default"></span>
+    <span class="btn__inner"><span class="btn__text">{label}</span></span>
+  </span>
+</Tag>

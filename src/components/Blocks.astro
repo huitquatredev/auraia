@@ -1,0 +1,7 @@
+---
+import Block from './Block.astro';
+
+const { blocks = [] } = Astro.props;
+---
+
+{blocks.map((block) => <Block block={block} />)}

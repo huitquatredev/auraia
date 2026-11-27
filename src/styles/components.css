@@ -1,0 +1,904 @@
+/* ============================================================
+   AURAIA — Système Aura · Composants
+   v1.0 — novembre 2026
+   Dépend de tokens.css. Classes stables, sans framework.
+   ============================================================ */
+
+/* ---------- Mise en page ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--wide { max-width: var(--container-wide); }
+.container--narrow { max-width: var(--container-narrow); }
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--tight { padding-block: var(--section-y-tight); }
+
+.section--paper { background: var(--color-bg); }
+.section--surface { background: var(--color-bg-raised); }
+.section--ciel { background: var(--color-bg-accent); }
+.section--nuit {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.stack > * + * { margin-block-start: var(--space-m); }
+.stack--tight > * + * { margin-block-start: var(--space-xs); }
+.stack--loose > * + * { margin-block-start: var(--space-xl); }
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--editorial { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.grid--split { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+
+@media (max-width: 900px) {
+  .grid--2,
+  .grid--3,
+  .grid--editorial,
+  .grid--split { grid-template-columns: 1fr; }
+}
+
+.rule {
+  border: 0;
+  border-block-start: var(--border-hairline);
+  margin: 0;
+}
+
+/* ---------- Typographie ---------- */
+.display {
+  font-family: var(--font-sans);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-text-soft);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.section--nuit .lead { color: var(--color-text-inverse-soft); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--auraia-nuit);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--auraia-orange);
+}
+
+.eyebrow--plain::before { display: none; }
+
+.section--nuit .eyebrow { color: var(--auraia-ciel-light); }
+
+.caption {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  line-height: var(--leading-tight);
+}
+
+.editorial {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.68;
+  color: var(--color-text-soft);
+  max-width: var(--measure);
+}
+
+.editorial em { font-style: italic; }
+
+.text-gradient {
+  background: var(--gradient-aura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Marque ---------- */
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15em;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo__word {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  background: var(--gradient-aura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo__tagline {
+  font-family: var(--font-sans);
+  font-size: 0.5rem;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  color: var(--color-text-soft);
+}
+
+.logo--inverse .logo__word {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.logo--inverse .logo__tagline { color: var(--color-text-inverse-soft); }
+.logo:hover .logo__tagline { color: var(--auraia-orange); }
+
+/* ---------- Boutons ----------
+   Mécanique Osmo 097 : un point à droite contient l'état survol.
+   Au survol, le clip-path s'ouvre et le point devient le bouton.
+   La couche par défaut (texte visible) est masquée aux lecteurs
+   d'écran ; la couche survol porte le nom accessible. */
+.btn {
+  --btn-bg: var(--auraia-orange);
+  --btn-color: var(--auraia-ink);
+  --btn-hover-bg: var(--auraia-ink);
+  --btn-hover-color: #fff;
+  --btn-focus: var(--auraia-nuit);
+  --btn-focus-inset: -0.25em;
+  --btn-radius: var(--radius-pill);
+  --btn-dot-radius: 0.25em;
+  --btn-dot-size: 0.5em;
+  --btn-gap: 0.45em;
+  --btn-pad-left: 1.35em;
+  --btn-pad-right: 0.9em;
+  --btn-pad-y: 1.1em;
+
+  --btn-padding: var(--btn-pad-y)
+    calc(var(--btn-pad-right) + var(--btn-gap) + var(--btn-dot-size))
+    var(--btn-pad-y) var(--btn-pad-left);
+  --btn-offset: calc(
+    (
+        var(--btn-pad-right) + var(--btn-gap) + var(--btn-dot-size) -
+          var(--btn-pad-left)
+      ) /
+      2
+  );
+
+  position: relative;
+  display: inline-grid;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: var(--btn-focus-inset);
+  z-index: 2;
+  border-radius: var(--btn-radius);
+  pointer-events: none;
+  transition: box-shadow var(--duration-focus) var(--ease-out);
+}
+
+.btn:focus-visible::after {
+  box-shadow: 0 0 0 2px var(--btn-focus);
+}
+
+.btn__hover,
+.btn__default {
+  grid-area: 1 / 1;
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.btn__hover {
+  z-index: 1;
+  place-self: center;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  color: var(--btn-hover-color);
+  clip-path: inset(
+    calc(50% - var(--btn-dot-size) * 0.5) var(--btn-pad-right)
+      calc(50% - var(--btn-dot-size) * 0.5)
+      calc(100% - (var(--btn-dot-size) + var(--btn-pad-right)))
+      round var(--btn-dot-radius)
+  );
+  transition: clip-path var(--duration-reveal) var(--ease-out-strong);
+  will-change: clip-path;
+}
+
+.btn__default { color: var(--btn-color); }
+
+.btn__bg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: var(--btn-radius);
+}
+
+.btn__bg.is--hover { background: var(--btn-hover-bg); }
+
+.btn__bg.is--default {
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  background: var(--btn-bg);
+}
+
+.btn__inner {
+  grid-area: 1 / 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: var(--btn-padding);
+  align-items: center;
+  justify-content: center;
+}
+
+.btn__text {
+  transition: translate var(--duration-reveal) var(--ease-out-strong);
+  will-change: transform;
+}
+
+/* Variantes : les deux aplats de la marque échangent leur rôle. */
+.btn--primary {
+  --btn-bg: var(--auraia-orange);
+  --btn-color: var(--auraia-ink);
+  --btn-hover-bg: var(--auraia-ink);
+  --btn-hover-color: #fff;
+  --btn-focus: var(--auraia-nuit);
+}
+
+.btn--secondary {
+  --btn-bg: var(--auraia-nuit);
+  --btn-color: #fff;
+  --btn-hover-bg: var(--auraia-orange);
+  --btn-hover-color: var(--auraia-ink);
+  --btn-focus: var(--auraia-nuit);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-color: var(--auraia-ink);
+  --btn-hover-bg: var(--auraia-nuit);
+  --btn-hover-color: #fff;
+  --btn-focus: var(--auraia-nuit);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+/* Sur les fonds sombres, le fantôme passe en blanc et le focus s'éclaire. */
+.aura-bg--veiled .btn,
+.cta-band .btn,
+.section--nuit .btn {
+  --btn-focus: var(--auraia-ciel-light);
+}
+
+.aura-bg--veiled .btn--ghost,
+.cta-band .btn--ghost,
+.section--nuit .btn--ghost {
+  --btn-color: #fff;
+  --btn-hover-bg: #fff;
+  --btn-hover-color: var(--auraia-nuit);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:is(:hover, :focus-visible) .btn__hover,
+  [data-hover]:is(:hover, :focus-visible) .btn .btn__hover {
+    clip-path: inset(0 round var(--btn-radius));
+    transition-delay: 0.05s;
+  }
+
+  .btn:is(:hover, :focus-visible) .btn__text,
+  [data-hover]:is(:hover, :focus-visible) .btn .btn__text {
+    translate: var(--btn-offset) 0 0;
+    transition-delay: 0.05s;
+  }
+}
+
+/* Mouvement réduit : l'état change, mais sans animation. */
+@media (prefers-reduced-motion: reduce) {
+  .btn__hover,
+  .btn__text {
+    transition: none;
+  }
+
+  .btn:is(:hover, :focus-visible) .btn__hover {
+    clip-path: inset(0 round var(--btn-radius));
+  }
+
+  .btn:is(:hover, :focus-visible) .btn__text {
+    translate: var(--btn-offset) 0 0;
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--auraia-nuit);
+  text-decoration: none;
+}
+
+.link-arrow::after {
+  content: "→";
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.link-arrow:hover { color: var(--auraia-orange-deep); }
+.link-arrow:hover::after { transform: translateX(3px); }
+
+/* ---------- Étiquettes ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--auraia-tint-ciel);
+  color: var(--auraia-nuit);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tag--orange { background: var(--auraia-tint-orange); color: var(--auraia-ink); }
+.tag--line { background: transparent; border: var(--border-hairline); color: var(--color-text-soft); }
+
+/* ---------- Cartes ---------- */
+.card {
+  background: var(--color-bg-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-m);
+  padding: var(--space-l);
+}
+
+.card--service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--color-bg-raised);
+  border: var(--border-accent);
+  border-radius: var(--radius-m);
+  padding: var(--space-l) var(--space-m);
+  transition: border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.card--service:hover {
+  border-color: var(--auraia-orange);
+  box-shadow: var(--shadow-m);
+  transform: translateY(var(--lift));
+}
+
+.card--service__icon {
+  width: 7.5rem;
+  height: auto;
+  margin-block-end: var(--space-m);
+}
+
+.card--service h3 { margin-block-end: var(--space-2xs); }
+
+.card--service p {
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
+  margin-block-end: var(--space-m);
+}
+
+.card--service .link-arrow { margin-block-start: auto; }
+
+.card--press {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-m);
+  align-items: center;
+  background: var(--color-bg-raised);
+  border-left: 5px solid var(--auraia-orange);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: var(--space-l);
+  box-shadow: var(--shadow-m);
+}
+
+/* Fiche projet : structure éditoriale du portfolio */
+.sheet {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.sheet dt {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--auraia-nuit);
+}
+
+.sheet dd {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+
+/* ---------- Médias ---------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--auraia-tint-ciel);
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media--4x3 { aspect-ratio: 4 / 3; }
+.media--1x1 { aspect-ratio: 1 / 1; }
+.media--wide { aspect-ratio: 16 / 9; }
+
+/* Voile bleu du site d'origine, adouci.
+   Le voile occupe ::before, le grain ::after : les deux se cumulent. */
+.media--veiled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(147 180 232 / 0.35);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Grain sur une image : au-dessus du voile, jamais sous elle.
+   Plus discret que sur un aplat : la photo a déjà sa propre matière. */
+.media--grain { --grain-opacity: 0.15; }
+
+.media--grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--grain-image);
+  background-size: var(--grain-size) var(--grain-size);
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+
+/* ---------- Citation ---------- */
+.quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote__text {
+  position: relative;
+  margin: 0;
+  padding-inline-start: var(--space-l);
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.8vw, 1.4375rem);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.quote__text::before {
+  content: "“";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: -0.28em;
+  font-family: var(--font-serif);
+  font-size: 2.6em;
+  line-height: 1;
+  color: var(--auraia-gold);
+}
+
+.quote__source {
+  margin-block-start: var(--space-m);
+  padding-inline-start: var(--space-l);
+  font-size: var(--text-caption);
+  line-height: var(--leading-tight);
+  color: var(--color-text-muted);
+}
+
+.quote__source strong {
+  display: block;
+  font-size: var(--text-small);
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.section--nuit .quote__text { color: #fff; }
+.section--nuit .quote__source { color: var(--color-text-inverse-soft); }
+.section--nuit .quote__source strong { color: #fff; }
+
+/* ---------- Bandeau d'appel ---------- */
+.cta-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-l);
+  padding: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.cta-band .display,
+.cta-band h2 { color: #fff; max-width: 24ch; }
+
+.cta-band p { color: var(--color-text-inverse-soft); }
+
+.cta-band__decor {
+  position: absolute;
+  z-index: var(--z-decor);
+  inset-inline-end: -6%;
+  inset-block-end: -30%;
+  width: min(52%, 26rem);
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cta-band > *:not(.cta-band__decor) {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.cta-band--ciel {
+  background: var(--color-bg-accent);
+  color: var(--auraia-ink);
+}
+
+.cta-band--ciel h2,
+.cta-band--ciel .display { color: var(--auraia-ink); }
+.cta-band--ciel p { color: var(--auraia-ink-soft); }
+
+.cta-band .btn--ghost {
+  border-color: rgb(255 255 255 / 0.45);
+  color: #fff;
+}
+
+.cta-band .btn--ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: #fff;
+  color: #fff;
+}
+
+.cta-band--ciel .btn--ghost {
+  border-color: var(--auraia-ink-soft);
+  color: var(--auraia-ink);
+}
+
+.cta-band--ciel .btn--ghost:hover {
+  background: rgb(255 255 255 / 0.35);
+  border-color: var(--auraia-nuit);
+  color: var(--auraia-nuit);
+}
+
+/* ---------- Formulaire ---------- */
+.form {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 40rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: var(--text-micro);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--auraia-nuit);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: var(--border-hairline);
+  border-radius: var(--radius-s);
+  background: var(--color-bg-raised);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.field textarea { min-height: 9rem; resize: vertical; }
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--auraia-indigo);
+  box-shadow: var(--shadow-focus);
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: var(--color-text-muted); }
+
+.field__hint {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: relative;
+  z-index: var(--z-header);
+  background: var(--color-bg);
+  border-block-end: var(--border-hairline);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: 5.5rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-nav);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] { color: var(--auraia-indigo); }
+
+@media (max-width: 1100px) {
+  .nav { gap: var(--space-m); }
+  .nav a { font-size: var(--text-caption); }
+}
+
+@media (max-width: 860px) {
+  .site-header .nav { display: none; }
+}
+
+@media (max-width: 620px) {
+  .site-header__inner {
+    gap: var(--space-s);
+    min-height: 4.5rem;
+  }
+
+  .site-header .btn {
+    font-size: var(--text-caption);
+    --btn-pad-y: 0.95em;
+    --btn-pad-left: 1.1em;
+    --btn-pad-right: 0.7em;
+    --btn-gap: 0.4em;
+    --btn-dot-size: 0.45em;
+  }
+}
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-2xl) var(--space-l);
+}
+
+.site-footer a {
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+.site-footer a:hover { color: var(--auraia-ciel); }
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-block-start: var(--space-xl);
+  padding-block-start: var(--space-m);
+  border-block-start: 1px solid rgb(255 255 255 / 0.16);
+  font-size: var(--text-caption);
+  color: var(--color-text-inverse-soft);
+}
+
+/* ---------- Grain ----------
+   Une seule texture SVG, répétée. Deux échelles, trois intensités,
+   trois modes de fusion. Le grain vit derrière le contenu (z-index -1)
+   et ne touche jamais le texte.
+   Toujours associer une surface et UNE seule couche de grain. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-grain);
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--grain-image);
+  background-size: var(--grain-size) var(--grain-size);
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+
+.grain--soft { --grain-opacity: 0.15; }
+.grain--medium { --grain-opacity: 0.25; }
+.grain--strong { --grain-opacity: 0.45; }
+
+.grain--coarse::before {
+  background-image: var(--grain-image-coarse);
+  background-size: var(--grain-size-coarse) var(--grain-size-coarse);
+}
+
+.grain--overlay::before { mix-blend-mode: overlay; }
+.grain--multiply::before { mix-blend-mode: multiply; }
+
+/* Grain papier : très discret, pour les grands aplats clairs. */
+.grain--paper {
+  --grain-opacity: 0.09;
+}
+
+.grain--paper::before { mix-blend-mode: multiply; }
+
+/* Le grain est une texture, pas une information. */
+@media (prefers-contrast: more) {
+  .grain::before,
+  .media--grain::after { display: none; }
+}
+
+@media print {
+  .grain::before,
+  .media--grain::after { display: none; }
+}
+
+/* ---------- Décor : aura & feuillage ---------- */
+.aura-bg {
+  position: relative;
+  isolation: isolate;
+  background: var(--gradient-aura);
+  color: var(--auraia-ink);
+}
+
+/* Le dégradé s'utilise toujours avec .grain :
+   <div class="aura-bg grain">. */
+
+/* Le dégradé est clair : on y écrit en encre.
+   Le voile sombre est réservé aux photographies. */
+.aura-bg--veiled {
+  color: #fff;
+}
+
+.aura-bg--veiled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-decor);
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgb(31 31 31 / 0.44) 0%,
+    rgb(31 31 31 / 0.22) 34%,
+    rgb(31 31 31 / 0.04) 58%,
+    transparent 78%
+  );
+}
+
+.aura-bg > * {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* Sur le voile, le bouton fantôme passe en blanc. */
+.aura-bg--veiled .btn--ghost {
+  border-color: rgb(255 255 255 / 0.55);
+  color: #fff;
+}
+
+.aura-bg--veiled .btn--ghost:hover {
+  background: rgb(255 255 255 / 0.14);
+  border-color: #fff;
+  color: #fff;
+}
+
+.decor-leaf {
+  position: absolute;
+  z-index: var(--z-decor);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.14;
+}
+
+/* ---------- Divider organique ---------- */
+.aura-divider {
+  display: block;
+  width: 100%;
+  height: clamp(2rem, 5vw, 4rem);
+  color: var(--color-bg);
+}

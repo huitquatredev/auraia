@@ -1,0 +1,25 @@
+---
+import Hero from './blocks/Hero.astro';
+import TextSection from './blocks/TextSection.astro';
+import Services from './blocks/Services.astro';
+import Split from './blocks/Split.astro';
+import Press from './blocks/Press.astro';
+import Testimonials from './blocks/Testimonials.astro';
+import Cta from './blocks/Cta.astro';
+import Portfolio from './blocks/Portfolio.astro';
+import Engagements from './blocks/Engagements.astro';
+import ContactForm from './blocks/ContactForm.astro';
+
+const { block } = Astro.props;
+---
+
+{block.component === 'hero' && <Hero {...block} />}
+{block.component === 'text_section' && <TextSection {...block} />}
+{block.component === 'services' && <Services {...block} />}
+{block.component === 'split' && <Split {...block} />}
+{block.component === 'press' && <Press {...block} />}
+{block.component === 'testimonials' && <Testimonials {...block} />}
+{block.component === 'cta' && <Cta {...block} />}
+{block.component === 'portfolio' && <Portfolio {...block} />}
+{block.component === 'engagements' && <Engagements {...block} />}
+{block.component === 'contact_form' && <ContactForm {...block} />}

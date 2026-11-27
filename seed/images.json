@@ -1,0 +1,242 @@
+{
+  "hero": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/heroauraia.webp",
+    "alt": "",
+    "maxWidth": 1920,
+    "kind": "photo"
+  },
+  "portrait-home": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/AurelieStellaPhotographe-Portrait-A-091025-48.jpg",
+    "alt": "Aurore Mortier, portrait en extérieur",
+    "maxWidth": 2000,
+    "kind": "photo"
+  },
+  "portrait-accompagnements": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/AurelieStellaPhotographe-Portrait-A-091025-18.jpg",
+    "alt": "Aurore Mortier, portrait",
+    "maxWidth": 2000,
+    "kind": "photo"
+  },
+  "portrait-apropos": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/AurelieStellaPhotographe-Portrait-A-091025-22.jpg",
+    "alt": "Aurore Mortier, portrait",
+    "maxWidth": 2000,
+    "kind": "photo"
+  },
+  "portrait-contact": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/AurelieStellaPhotographe-Portrait-A-091025-15.jpg",
+    "alt": "Aurore Mortier, portrait",
+    "maxWidth": 2000,
+    "kind": "photo"
+  },
+  "icon-branding": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/DA-orange.png",
+    "alt": "",
+    "maxWidth": 541,
+    "kind": "icon"
+  },
+  "icon-print": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/edition-orange.png",
+    "alt": "",
+    "maxWidth": 540,
+    "kind": "icon"
+  },
+  "icon-training": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/formation-orange.png",
+    "alt": "",
+    "maxWidth": 540,
+    "kind": "icon"
+  },
+  "icon-web": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/ecoconception-orange.png",
+    "alt": "",
+    "maxWidth": 541,
+    "kind": "icon"
+  },
+  "icon-strategy": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/strat-de-com-orange.png",
+    "alt": "",
+    "maxWidth": 541,
+    "kind": "icon"
+  },
+  "press-logo": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/03/OIP.Xu8PYMT2wHbf_EN45YA6LwAAAA.webp",
+    "alt": "People4Impact",
+    "maxWidth": 400,
+    "kind": "logo"
+  },
+  "logo-ifc": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/ifc-logo.jpg",
+    "alt": "IFC",
+    "maxWidth": 600,
+    "kind": "logo"
+  },
+  "logo-maison-tao": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/logo-noir-et-rouge-principal.jpg",
+    "alt": "Maison des arts et du Tao",
+    "maxWidth": 600,
+    "kind": "logo"
+  },
+  "logo-chateauneuf": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/logo-CH9-grand.jpg",
+    "alt": "AOC Châteauneuf-du-Pape",
+    "maxWidth": 600,
+    "kind": "logo"
+  },
+  "project-mat-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/06/MAT_portfolio-1024x1024.jpg",
+    "alt": "Maison des arts et du Tao — identité visuelle",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-mat-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/cdv-MAT-1024x768.jpg",
+    "alt": "Maison des arts et du Tao — cartes de visite",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-mat-3": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/06/MAT-brandboard_Page_1-819x1024.jpg",
+    "alt": "Maison des arts et du Tao — brandboard",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-endevenir-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/Brandboard_en-devenir.jpg",
+    "alt": "En Devenir — brandboard",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-endevenir-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/05/endevenir-1024x1024.jpg",
+    "alt": "En Devenir — identité visuelle",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-endevenir-3": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/carte-de-visite-maquette-1024x731.jpg",
+    "alt": "En Devenir — carte de visite",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-lola-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/Brandboard_LS.jpg",
+    "alt": "Lola Sigogneau — brandboard",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-lola-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/Rectangle-2.jpg",
+    "alt": "Lola Sigogneau — déclinaison de l'identité",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-lola-3": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/04/Plan-de-travail-1-1024x1024.png",
+    "alt": "Lola Sigogneau — motif et logo",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-popup-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/01/pop-up-1024x1024.jpg",
+    "alt": "Châteauneuf-du-Pape Pop Up — identité de l'événement",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-popup-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/01/mockup-invitation-1024x683.jpg",
+    "alt": "Châteauneuf-du-Pape Pop Up — invitation",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-popup-3": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/01/mockup-affiche-1024x1024.jpg",
+    "alt": "Châteauneuf-du-Pape Pop Up — affiche",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-wegocar-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/10/wegocar2-1024x1024.jpg",
+    "alt": "WeGoCar — identité visuelle",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-wegocar-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/profile-page_insta.jpg",
+    "alt": "WeGoCar — profil Instagram",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-wegocar-3": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/mockup-post2.jpg",
+    "alt": "WeGoCar — publication Instagram",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-pazapa-print": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/mockup-1024x1024.jpg",
+    "alt": "Pazapa — dépliant éco-conçu",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-mat-print": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/mockup-1-1024x673.jpg",
+    "alt": "Maison des arts et du Tao — dépliant éco-conçu",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-graine": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/grainedecolow-site-100-1024x626.jpg",
+    "alt": "Graine Decolow — site vitrine",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-pazapa-web": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/pazapa-1024x771.jpg",
+    "alt": "Pazapa — site vitrine",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-haute-couture-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/mockup-blanc-1024x1024.png",
+    "alt": "Haute Couture — packaging produit",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-haute-couture-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2024/09/mockup-lessive-final-1024x745.jpg",
+    "alt": "Haute Couture — lessive en feuilles",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-sahwari-1": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/10/sahwari.jpg",
+    "alt": "Sahwari — boîte du jeu",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-sahwari-2": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/10/top-boite-sahwari-1024x1024.png",
+    "alt": "Sahwari — éléments du jeu",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "project-sahwari-3": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2023/10/bottom-boite-sahwari-1024x1024.png",
+    "alt": "Sahwari — punchboard du jeu",
+    "maxWidth": 1600,
+    "kind": "photo"
+  },
+  "decor-fleur": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2025/12/fleur-blanc.png",
+    "alt": "",
+    "maxWidth": 525,
+    "kind": "icon"
+  },
+  "decor-vegetal": {
+    "url": "https://auraiastudio.fr/wp-content/uploads/2026/01/vegetal-2-blanc.png",
+    "alt": "",
+    "maxWidth": 590,
+    "kind": "icon"
+  }
+}

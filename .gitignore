@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+# local build / deps
+node_modules/
+dist/
+.astro/
+
+# seed downloads (recreate with npm run seed:images)
+seed/cache/*
+!seed/cache/storyblok-assets.json

@@ -1,0 +1,75 @@
+import { marked } from 'marked';
+
+const token = import.meta.env.STORYBLOK_TOKEN;
+const version = import.meta.env.PROD ? 'published' : 'draft';
+const base = 'https://api.storyblok.com/v2/cdn';
+
+if (!token) {
+  throw new Error('STORYBLOK_TOKEN is missing. Add it to your environment.');
+}
+
+marked.use({
+  gfm: true,
+  breaks: false,
+});
+
+const cache = new Map();
+
+async function request(path, params = {}) {
+  const url = new URL(base + path);
+  url.searchParams.set('token', token);
+  url.searchParams.set('version', version);
+  if (import.meta.env.DEV) url.searchParams.set('cv', String(Date.now()));
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null) url.searchParams.set(key, String(value));
+  }
+
+  const key = url.toString();
+  if (cache.has(key)) return cache.get(key);
+
+  const promise = fetch(url, {
+    headers: { Accept: 'application/json' },
+  }).then(async (res) => {
+    if (!res.ok) {
+      throw new Error(`Storyblok ${res.status} for ${path}: ${(await res.text()).slice(0, 300)}`);
+    }
+    return res.json();
+  });
+
+  cache.set(key, promise);
+  return promise;
+}
+
+export async function getStory(slug) {
+  const data = await request(`/stories/${slug}`);
+  return data.story;
+}
+
+export async function getStories() {
+  const data = await request('/stories', { per_page: 100 });
+  return data.stories;
+}
+
+export function renderMarkdown(value) {
+  if (!value) return '';
+  return marked.parse(value);
+}
+
+export function assetUrl(asset, width, format = 'avif', quality = 78) {
+  if (!asset?.filename) return '';
+  const clean = asset.filename.split('?')[0].replace(/\/m\/.*$/, '');
+  if (!width) return clean;
+  return `${clean}/m/${Math.round(width)}x0/filters:format(${format}):quality(${quality})`;
+}
+
+export function assetSrcset(asset, widths, format, quality) {
+  return widths
+    .map((width) => `${assetUrl(asset, width, format, quality)} ${width}w`)
+    .join(', ');
+}
+
+export function ogImageUrl(asset) {
+  if (!asset?.filename) return undefined;
+  const clean = asset.filename.split('?')[0].replace(/\/m\/.*$/, '');
+  return `${clean}/m/1200x630/filters:format(jpeg):quality(82)`;
+}

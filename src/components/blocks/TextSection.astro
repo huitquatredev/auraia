@@ -1,0 +1,20 @@
+---
+import Button from '../Button.astro';
+import { renderMarkdown } from '../../lib/storyblok.js';
+
+const { eyebrow, heading, body, tone = 'paper', align = 'left', cta_label, cta_url } = Astro.props;
+const toneClass = tone === 'ciel' ? 'section--ciel' : tone === 'nuit' ? 'section--nuit' : '';
+---
+
+<section class:list={['section', 'text-section', toneClass, align === 'center' && 'text-section--center']}>
+  <div class="container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    {heading && <h2>{heading}</h2>}
+    {body && <div class="prose text-section__body" set:html={renderMarkdown(body)} />}
+    {cta_label && (
+      <div class="text-section__action">
+        <Button href={cta_url} label={cta_label} variant={tone === 'nuit' ? 'ghost' : 'secondary'} />
+      </div>
+    )}
+  </div>
+</section>
