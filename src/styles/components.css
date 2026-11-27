@@ -312,6 +312,7 @@
   --btn-hover-bg: var(--auraia-nuit);
   --btn-hover-color: #fff;
   --btn-focus: var(--auraia-nuit);
+  --btn-radius: 0;
   box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 
@@ -326,8 +327,8 @@
 .cta-band .btn--ghost,
 .section--nuit .btn--ghost {
   --btn-color: #fff;
-  --btn-hover-bg: #fff;
-  --btn-hover-color: var(--auraia-nuit);
+  --btn-hover-bg: var(--auraia-ink);
+  --btn-hover-color: #fff;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
 }
 

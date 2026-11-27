@@ -39,9 +39,7 @@ const decorSrc = decor?.filename ? assetUrl(decor, 900, 'webp', 82) : '';
         {body && <div class="prose" set:html={renderMarkdown(body)} />}
         <div class="btn-row closing__actions">
           {primary_label && <Button href={primary_url} label={primary_label} variant="primary" />}
-          {secondary_label && (
-            <a class="link-arrow closing__secondary" href={secondary_url}>{secondary_label}</a>
-          )}
+          {secondary_label && <Button href={secondary_url} label={secondary_label} variant="ghost" />}
         </div>
       </div>
     </div>

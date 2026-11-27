@@ -204,9 +204,9 @@ Fond papier, filet bas. Logotype 280 px desktop / 200 px mobile. Navigation en N
 | `btn--secondary` | nuit, blanc, point orange | orange, encre |
 | `btn--ghost` | transparent, filet, encre, point nuit | nuit, blanc |
 
-Pilule, texte 15 px/600. Un **point** de la taille de la couleur de survol occupe le bord droit ; au survol, il s'ouvre par `clip-path` en 550 ms et devient le fond du bouton. Le texte se décale de `--btn-offset` pour se recentrer.
+Primaire et secondaire en pilule ; le **fantôme est un rectangle à angles droits** (filet, point et ouverture compris). Texte 15 px/600. Un **point** de la taille de la couleur de survol occupe le bord droit ; au survol, il s'ouvre par `clip-path` en 550 ms et remplit entièrement le bouton. Le texte se décale de `--btn-offset` pour se recentrer.
 
-- Les deux couches de texte sont nécessaires : la couche par défaut est `aria-hidden`, la couche survol porte le nom accessible.
+- Les deux couches visuelles sont nécessaires ; le nom accessible est porté une seule fois par la couche par défaut, la couche survol est décorative (`aria-hidden`).
 - `[data-hover]` sur un parent déclenche l'ouverture depuis ce parent.
 - Focus : anneau à 4 px, couleur adaptée au fond (nuit sur papier, ciel clair sur fond sombre).
 - `prefers-reduced-motion` conserve le changement d'état, sans transition.
