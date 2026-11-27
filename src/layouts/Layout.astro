@@ -7,6 +7,7 @@ const {
   title = 'Auraia Studio — graphisme & communication durable',
   description = 'Auraia Studio accompagne les marques engagées avec une direction artistique et une communication éco-conçue, cohérente et porteuse de sens.',
   ogImage,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
@@ -45,7 +46,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:type" content="website" />

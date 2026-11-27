@@ -215,7 +215,7 @@ pages.accompagnements = {
   seo_title: 'Accompagnements - Auraia Studio',
   seo_description:
     'Identité visuelle, écoconception print, formation, web, stratégie de communication et sur-mesure : les accompagnements du studio Auraia.',
-  og_image: asset('portrait-accompagnements'),
+  og_image: asset('hero'),
   body: [
     block('hero', {
       variant: 'page',
@@ -480,7 +480,7 @@ pages.portfolio = {
   seo_title: 'Portfolio - Auraia Studio',
   seo_description:
     'Portfolio d’Auraia Studio : identités visuelles, supports print éco-conçus, sites WordPress et packagings.',
-  og_image: asset('project-mat-1'),
+  og_image: asset('hero'),
   body: [
     block('hero', {
       variant: 'page',
@@ -660,7 +660,7 @@ pages['a-propos'] = {
   seo_title: 'À propos - Auraia Studio',
   seo_description:
     'Aurore Mortier, directrice artistique et designer graphique spécialisée en identité visuelle et écoconception graphique. Découvrez le studio Auraia et ses engagements.',
-  og_image: asset('portrait-apropos'),
+  og_image: asset('hero'),
   body: [
     block('hero', {
       variant: 'page',
@@ -787,7 +787,7 @@ pages.contact = {
   seo_title: 'Contact - Auraia Studio',
   seo_description:
     'Discutons de votre projet : identité visuelle, design graphique et communication responsable. Réponse sous 48 h, sans engagement.',
-  og_image: asset('portrait-contact'),
+  og_image: asset('hero'),
   body: [
     block('hero', {
       variant: 'page',
