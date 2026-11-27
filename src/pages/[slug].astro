@@ -1,9 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Blocks from '../components/Blocks.astro';
-import { getStories, ogImageUrl } from '../lib/storyblok.js';
+import { getStory, getStories, isPreview, ogImageUrl } from '../lib/storyblok.js';
+
+export const prerender = !isPreview;
 
 export async function getStaticPaths() {
+  if (isPreview) return [];
   const stories = await getStories();
   return stories
     .filter((story) => story.content?.component === 'page' && story.slug !== 'home')
@@ -13,7 +16,18 @@ export async function getStaticPaths() {
     }));
 }
 
-const { story } = Astro.props;
+let story = Astro.props.story;
+
+if (isPreview) {
+  try {
+    story = await getStory(Astro.params.slug);
+  } catch {
+    return Astro.rewrite('/404');
+  }
+}
+
+if (!story) return Astro.rewrite('/404');
+
 const content = story.content;
 ---
 

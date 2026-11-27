@@ -1,7 +1,10 @@
 import { marked } from 'marked';
 
 const token = import.meta.env.STORYBLOK_TOKEN;
-const version = import.meta.env.PROD ? 'published' : 'draft';
+export const isPreview =
+  String(import.meta.env.IS_PREVIEW ?? 'FALSE').toUpperCase() === 'TRUE';
+const version = import.meta.env.DEV || isPreview ? 'draft' : 'published';
+const useCache = !import.meta.env.DEV && !isPreview;
 const base = 'https://api.storyblok.com/v2/cdn';
 
 if (!token) {
@@ -19,13 +22,13 @@ async function request(path, params = {}) {
   const url = new URL(base + path);
   url.searchParams.set('token', token);
   url.searchParams.set('version', version);
-  if (import.meta.env.DEV) url.searchParams.set('cv', String(Date.now()));
+  if (import.meta.env.DEV || isPreview) url.searchParams.set('cv', String(Date.now()));
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null) url.searchParams.set(key, String(value));
   }
 
   const key = url.toString();
-  if (cache.has(key)) return cache.get(key);
+  if (useCache && cache.has(key)) return cache.get(key);
 
   const promise = fetch(url, {
     headers: { Accept: 'application/json' },
@@ -36,7 +39,7 @@ async function request(path, params = {}) {
     return res.json();
   });
 
-  cache.set(key, promise);
+  if (useCache) cache.set(key, promise);
   return promise;
 }
 

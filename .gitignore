@@ -9,3 +9,6 @@ dist/
 # seed downloads (recreate with npm run seed:images)
 seed/cache/*
 !seed/cache/storyblok-assets.json
+
+# Vercel adapter output
+.vercel/

@@ -13,9 +13,10 @@
     "seed:content": "node seed/seed-stories.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/vercel": "^11.0.22",
     "astro": "^7.4.13",
-    "marked": "^18.3.0",
-    "@astrojs/sitemap": "^3.6.0"
+    "marked": "^18.3.0"
   },
   "devDependencies": {
     "sharp": "^0.35.5"

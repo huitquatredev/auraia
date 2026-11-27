@@ -5,7 +5,7 @@ Storyblok, images optimisées par le Storyblok Image Service, déploiement Verce
 
 ## Stack
 
-- **Astro 7** en sortie statique, aucun framework UI.
+- **Astro 7** : SSG en production, SSR sur les previews Vercel (`IS_PREVIEW`), aucun framework UI.
 - **Storyblok** : espace `auraia` (`296861176449589`). Cinq pages, un modèle
   de blocs, 40 médias.
 - **Image Service Storyblok** : AVIF, WebP et JPEG générés à la demande, en
@@ -38,6 +38,19 @@ Le site est sur `http://localhost:4321`.
 
 En développement, l'API Storyblok est interrogée en `version=draft` : les
 modifications non publiées sont visibles. En production, `version=published`.
+
+## Preview SSR / production SSG
+
+`IS_PREVIEW` (TRUE/FALSE, insensible à la casse) pilote le mode de rendu :
+
+| `IS_PREVIEW` | Sortie | Contenu Storyblok | Cache |
+| --- | --- | --- | --- |
+| `FALSE` | `static` (SSG) | `published` | cache build |
+| `TRUE` | `server` + `@astrojs/vercel` (SSR) | `draft` | aucun |
+
+Sur Vercel, définir `IS_PREVIEW=FALSE` dans **Production** et
+`IS_PREVIEW=TRUE` dans **Preview**. Le token Storyblok doit pouvoir lire les
+drafts pour les previews. Le reste du build est identique.
 
 ## Comment le contenu vit dans Storyblok
 
@@ -110,12 +123,17 @@ Storyblok pour éviter les doublons.
 2. Ajouter la variable d'environnement **`STORYBLOK_TOKEN`** (token public de
    l'espace, lecture seule).
 3. Build : `npm run build`, sortie : `dist` (déjà dans `vercel.json`).
-4. Variables optionnelles pour le formulaire : `RESEND_API_KEY`,
+4. Variables **`IS_PREVIEW`** :
+   - Production : `IS_PREVIEW=FALSE` → build statique, contenu publié.
+   - Preview : `IS_PREVIEW=TRUE` → SSR via `@astrojs/vercel`, contenu Storyblok
+     en draft, sans cache de contenu.
+5. Variables optionnelles pour le formulaire : `RESEND_API_KEY`,
    `CONTACT_FROM`, `CONTACT_TO`.
-5. Dans Storyblok, ajouter un webhook sur `story.published` vers un
+6. Dans Storyblok, ajouter un webhook sur `story.published` vers un
    **Deploy Hook Vercel** pour reconstruire le site à chaque publication.
-   Le site étant statique, c'est ce qui rend les modifications visibles.
-6. Rattacher le domaine `auraiastudio.fr`.
+   En production statique, c'est ce qui rend les modifications visibles ;
+   en preview SSR, le contenu est déjà à jour à chaque requête.
+7. Rattacher le domaine `auraiastudio.fr`.
 
 ## Points à valider
 
