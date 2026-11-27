@@ -52,6 +52,21 @@ Sur Vercel, définir `IS_PREVIEW=FALSE` dans **Production** et
 `IS_PREVIEW=TRUE` dans **Preview**. Le token Storyblok doit pouvoir lire les
 drafts pour les previews. Le reste du build est identique.
 
+### Visual Editor Storyblok
+
+- Utiliser une URL de **Preview** Vercel avec `IS_PREVIEW=TRUE` (pas le domaine
+  de production, qui reste SSG et publié). Une URL de branche stable ou un
+  domaine de preview dédié évite de changer l'URL à chaque déploiement.
+- `vercel.json` autorise l'iframe Storyblok via
+  `Content-Security-Policy: frame-ancestors 'self' https://*.storyblok.com`
+  et ne renvoie plus `X-Frame-Options: DENY`.
+- Le bridge `storyblok-v2` est chargé uniquement quand `IS_PREVIEW=TRUE` ;
+  il recharge l'aperçu sur `published` / `change`.
+- Si la protection des déploiements Vercel est activée, l'autoriser pour
+  Storyblok ou utiliser un bypass de protection.
+- Le domaine de production `*.vercel.app` peut servir de vitrine, mais pas
+  d'aperçu draft : Storyblok doit pointer vers l'URL de Preview.
+
 ## Comment le contenu vit dans Storyblok
 
 Un seul type de contenu racine, `page`, avec un champ `body` en blocs :
