@@ -1,7 +1,7 @@
 ---
 import Media from '../Media.astro';
 import Button from '../Button.astro';
-import { renderMarkdown } from '../../lib/storyblok.js';
+import { renderMarkdown, storyblokEditable } from '../../lib/storyblok.js';
 
 const {
   variant = 'home',
@@ -23,7 +23,7 @@ const isHome = variant === 'home';
 ---
 
 {isHome ? (
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title" {...storyblokEditable(Astro.props)}>
     <div class="hero__media" aria-hidden="true">
       <Media
         asset={image}
@@ -66,7 +66,7 @@ const isHome = variant === 'home';
     </div>
   </section>
 ) : (
-  <section class="page-intro">
+  <section class="page-intro" {...storyblokEditable(Astro.props)}>
     <div class="container page-intro__grid">
       <div class="page-intro__copy">
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}

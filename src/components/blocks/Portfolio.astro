@@ -1,15 +1,15 @@
 ---
 import Media from '../Media.astro';
-import { renderMarkdown } from '../../lib/storyblok.js';
+import { renderMarkdown, storyblokEditable } from '../../lib/storyblok.js';
 
 const { categories = [] } = Astro.props;
 const isExternal = (url) => /^https?:\/\//.test(url || '');
 ---
 
-<section class="section portfolio">
+<section class="section portfolio" {...storyblokEditable(Astro.props)}>
   <div class="container">
     {categories.map((category) => (
-      <section class="category" id={category.anchor}>
+      <section class="category" id={category.anchor} {...storyblokEditable(category)}>
         <header class="category__head">
           <div class="category__head-main">
             {category.icon && (
@@ -47,7 +47,7 @@ const isExternal = (url) => /^https?:\/\//.test(url || '');
                   : '(min-width: 1240px) 400px, (min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw';
 
             return (
-              <article class="project">
+              <article class="project" {...storyblokEditable(project)}>
                 {count > 0 && (
                   <div class:list={['project__images', `project__images--${layout}`]}>
                     {project.images.map((image) => (

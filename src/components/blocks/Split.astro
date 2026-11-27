@@ -1,7 +1,7 @@
 ---
 import Media from '../Media.astro';
 import Button from '../Button.astro';
-import { renderMarkdown } from '../../lib/storyblok.js';
+import { renderMarkdown, storyblokEditable } from '../../lib/storyblok.js';
 
 const {
   eyebrow,
@@ -22,7 +22,7 @@ const isDecor = image_size === 'decor';
 const creditIsLink = /aurélie stella/i.test(credit || '');
 ---
 
-<section class:list={['section', 'editorial-section', toneClass]}>
+<section class:list={['section', 'editorial-section', toneClass]} {...storyblokEditable(Astro.props)}>
   <div class="container">
     <div
       class:list={[

@@ -1,12 +1,12 @@
 ---
 import Button from '../Button.astro';
-import { renderMarkdown } from '../../lib/storyblok.js';
+import { renderMarkdown, storyblokEditable } from '../../lib/storyblok.js';
 
 const { eyebrow, heading, body, tone = 'paper', align = 'left', cta_label, cta_url } = Astro.props;
 const toneClass = tone === 'ciel' ? 'section--ciel' : tone === 'nuit' ? 'section--nuit' : '';
 ---
 
-<section class:list={['section', 'text-block', toneClass, align === 'center' && 'text-block--center']}>
+<section class:list={['section', 'text-block', toneClass, align === 'center' && 'text-block--center']} {...storyblokEditable(Astro.props)}>
   <div class="container">
     <div class="text-block__grid">
       <div class="text-block__head">

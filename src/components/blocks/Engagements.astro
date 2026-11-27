@@ -1,10 +1,10 @@
 ---
-import { renderMarkdown } from '../../lib/storyblok.js';
+import { renderMarkdown, storyblokEditable } from '../../lib/storyblok.js';
 
 const { eyebrow, heading, intro, items = [], outro } = Astro.props;
 ---
 
-<section class="section values-section">
+<section class="section values-section" {...storyblokEditable(Astro.props)}>
   <div class="container">
     {(eyebrow || heading || intro) && (
       <header class="section-head">
@@ -22,7 +22,7 @@ const { eyebrow, heading, intro, items = [], outro } = Astro.props;
 
     <div class="values">
       {items.map((item, index) => (
-        <article class="value">
+        <article class="value" {...storyblokEditable(item)}>
           <span class="value__index">{String(index + 1).padStart(2, '0')}</span>
           <h3>{item.title}</h3>
           <div class="prose" set:html={renderMarkdown(item.body)} />

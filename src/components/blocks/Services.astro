@@ -1,12 +1,12 @@
 ---
 import Media from '../Media.astro';
-import { renderMarkdown } from '../../lib/storyblok.js';
+import { renderMarkdown, storyblokEditable } from '../../lib/storyblok.js';
 
 const { eyebrow, heading, intro, items = [] } = Astro.props;
 const TitleTag = heading ? 'h3' : 'h2';
 ---
 
-<section class="section services">
+<section class="section services" {...storyblokEditable(Astro.props)}>
   <div class="container">
     {(eyebrow || heading || intro) && (
       <header class="section-head">
@@ -24,7 +24,7 @@ const TitleTag = heading ? 'h3' : 'h2';
 
     <ul class="service-list">
       {items.map((item, index) => (
-        <li class="service-row">
+        <li class="service-row" {...storyblokEditable(item)}>
           <div class="service-row__head">
             <div class="service-row__mark">
               {item.icon ? (

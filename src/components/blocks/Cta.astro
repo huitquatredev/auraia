@@ -1,6 +1,6 @@
 ---
 import Button from '../Button.astro';
-import { renderMarkdown, assetUrl } from '../../lib/storyblok.js';
+import { renderMarkdown, assetUrl, storyblokEditable } from '../../lib/storyblok.js';
 
 const {
   eyebrow,
@@ -17,7 +17,7 @@ const {
 const decorSrc = decor?.filename ? assetUrl(decor, 900, 'webp', 82) : '';
 ---
 
-<section class:list={['closing', tone === 'ciel' && 'closing--ciel']}>
+<section class:list={['closing', tone === 'ciel' && 'closing--ciel']} {...storyblokEditable(Astro.props)}>
   <span class="closing__grain" aria-hidden="true"></span>
   {decorSrc && (
     <img

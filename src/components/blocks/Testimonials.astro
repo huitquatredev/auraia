@@ -1,10 +1,11 @@
 ---
 import Media from '../Media.astro';
+import { storyblokEditable } from '../../lib/storyblok.js';
 
 const { heading, items = [] } = Astro.props;
 ---
 
-<section class="section voices-section">
+<section class="section voices-section" {...storyblokEditable(Astro.props)}>
   <div class="container">
     {heading && (
       <header class="section-head">
@@ -16,7 +17,7 @@ const { heading, items = [] } = Astro.props;
 
     <div class="voices">
       {items.map((item) => (
-        <figure class="voice">
+        <figure class="voice" {...storyblokEditable(item)}>
           {item.logo && (
             <Media
               asset={item.logo}

@@ -62,6 +62,9 @@ drafts pour les previews. Le reste du build est identique.
   et ne renvoie plus `X-Frame-Options: DENY`.
 - Le bridge `storyblok-v2` est chargé uniquement quand `IS_PREVIEW=TRUE` ;
   il recharge l'aperçu sur `published` / `change`.
+- Chaque bloc (sections et éléments imbriqués : services, projets, témoignages…)
+  porte les attributs `data-blok-c` / `data-blok-uid` dérivés de `_editable`.
+  Un clic dans l'aperçu ouvre donc le bon bloc dans l'éditeur.
 - Si la protection des déploiements Vercel est activée, l'autoriser pour
   Storyblok ou utiliser un bypass de protection.
 - Le domaine de production `*.vercel.app` peut servir de vitrine, mais pas

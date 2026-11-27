@@ -1,10 +1,11 @@
 ---
 import Media from '../Media.astro';
+import { storyblokEditable } from '../../lib/storyblok.js';
 
 const { tag, title, excerpt, url, logo, logo_alt, cta_label = 'Lire' } = Astro.props;
 ---
 
-<section class="press-section">
+<section class="press-section" {...storyblokEditable(Astro.props)}>
   <div class="container">
     <a class="press-row" href={url} target="_blank" rel="noopener">
       <div class="press-row__main">

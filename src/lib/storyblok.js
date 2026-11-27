@@ -53,6 +53,26 @@ export async function getStories() {
   return data.stories;
 }
 
+/**
+ * Storyblok Visual Editor attributes.
+ * `_editable` only exists on draft payloads, so production output is untouched.
+ */
+export function storyblokEditable(blok) {
+  if (!blok || typeof blok !== 'object' || typeof blok._editable !== 'string') return {};
+  try {
+    const options = JSON.parse(
+      blok._editable.replace(/^<!--#storyblok#/, '').replace(/-->$/, '')
+    );
+    if (!options) return {};
+    return {
+      'data-blok-c': JSON.stringify(options),
+      'data-blok-uid': `${options.id}-${options.uid}`,
+    };
+  } catch {
+    return {};
+  }
+}
+
 export function renderMarkdown(value) {
   if (!value) return '';
   return marked.parse(value);
