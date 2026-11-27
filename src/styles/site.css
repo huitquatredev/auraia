@@ -121,7 +121,9 @@ h4 {
   font-size: var(--text-nav);
   font-weight: var(--weight-semibold);
   letter-spacing: -0.02em;
-  line-height: 0.8;
+  line-height: 1;
+  padding-block: 0.1em 0.02em;
+  margin-block-start: -0.1em;
   text-transform: uppercase;
   background: var(--gradient-aura);
   -webkit-background-clip: text;
