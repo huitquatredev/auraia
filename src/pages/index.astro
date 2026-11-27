@@ -1,9 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Blocks from '../components/Blocks.astro';
-import { getStory, ogImageUrl } from '../lib/storyblok.js';
+import { getPayload } from '@storyblok/astro';
+import { getStory, isPreview, ogImageUrl, storyblokEditable } from '../lib/storyblok.js';
 
-const story = await getStory('home');
+export const prerender = !isPreview;
+
+const payload = await getPayload({ locals: Astro.locals });
+const story = payload.story ?? (await getStory('home'));
 const content = story.content;
 ---
 
@@ -12,6 +16,7 @@ const content = story.content;
   title={content.seo_title}
   description={content.seo_description}
   ogImage={ogImageUrl(content.og_image)}
+  editable={storyblokEditable(content)}
 >
   <Blocks blocks={content.body} />
 </Layout>

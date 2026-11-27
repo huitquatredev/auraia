@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Blocks from '../components/Blocks.astro';
-import { getStory, getStories, isPreview, ogImageUrl } from '../lib/storyblok.js';
+import { getPayload } from '@storyblok/astro';
+import { getStory, getStories, isPreview, ogImageUrl, storyblokEditable } from '../lib/storyblok.js';
 
 export const prerender = !isPreview;
 
@@ -16,14 +17,21 @@ export async function getStaticPaths() {
     }));
 }
 
-let story = Astro.props.story;
+let story;
 
 if (isPreview) {
-  try {
-    story = await getStory(Astro.params.slug);
-  } catch {
-    return Astro.rewrite('/404');
+  const payload = await getPayload({ locals: Astro.locals });
+  story = payload.story;
+
+  if (!story) {
+    try {
+      story = await getStory(Astro.params.slug);
+    } catch {
+      return Astro.rewrite('/404');
+    }
   }
+} else {
+  story = Astro.props.story;
 }
 
 if (!story) return Astro.rewrite('/404');
@@ -35,6 +43,7 @@ const content = story.content;
   title={content.seo_title || `${story.name} - Auraia Studio`}
   description={content.seo_description}
   ogImage={ogImageUrl(content.og_image)}
+  editable={storyblokEditable(content)}
 >
   <Blocks blocks={content.body} />
 </Layout>

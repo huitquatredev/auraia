@@ -15,10 +15,12 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
     "@astrojs/vercel": "^11.0.22",
+    "@storyblok/astro": "^11.0.0",
     "astro": "^7.4.13",
     "marked": "^18.3.0"
   },
   "devDependencies": {
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "vite-plugin-mkcert": "^2.1.0"
   }
 }

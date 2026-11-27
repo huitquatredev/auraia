@@ -7,7 +7,8 @@ Storyblok, images optimisées par le Storyblok Image Service, déploiement Verce
 
 - **Astro 7** : SSG en production, SSR sur les previews Vercel (`IS_PREVIEW`), aucun framework UI.
 - **Storyblok** : espace `auraia` (`296861176449589`). Cinq pages, un modèle
-  de blocs, 40 médias.
+  de blocs, 40 médias. Le Visual Editor utilise `@storyblok/astro`
+  (`StoryblokPreview`, `getPayload`, middleware de live preview).
 - **Image Service Storyblok** : AVIF, WebP et JPEG générés à la demande, en
   plusieurs largeurs, avec `srcset` et `sizes`.
 - **Vercel** : build statique, en-têtes de sécurité, cache immuable des assets.
@@ -34,7 +35,8 @@ cp .env.example .env
 npm run dev
 ```
 
-Le site est sur `http://localhost:4321`.
+Le site est sur `http://localhost:4321`. Pour le Visual Editor en local,
+utiliser `LOCAL_HTTPS=TRUE npm run dev` (HTTPS via mkcert).
 
 En développement, l'API Storyblok est interrogée en `version=draft` : les
 modifications non publiées sont visibles. En production, `version=published`.
@@ -60,11 +62,23 @@ drafts pour les previews. Le reste du build est identique.
 - `vercel.json` autorise l'iframe Storyblok via
   `Content-Security-Policy: frame-ancestors 'self' https://*.storyblok.com`
   et ne renvoie plus `X-Frame-Options: DENY`.
-- Le bridge `storyblok-v2` est chargé uniquement quand `IS_PREVIEW=TRUE` ;
-  il recharge l'aperçu sur `published` / `change`.
+- Le pont officiel `@storyblok/astro` est utilisé : `<StoryblokPreview liveUpdate />`
+  charge le Preview Bridge, écoute `input`, `change` et `published`, et met à
+  jour l'aperçu pendant la saisie. Sur `change` / `published`, la page est
+  rechargée.
+- `src/middleware.ts` monte `storyblokPreviewMiddleware` : les payloads POST du
+  Visual Editor sont conservés dans `Astro.locals`.
+- `getPayload()` est lu dans `src/pages/index.astro` et `src/pages/[slug].astro` :
+  le contenu non sauvegardé est rendu en priorité, avec repli sur l'API
+  Storyblok en `draft`.
 - Chaque bloc (sections et éléments imbriqués : services, projets, témoignages…)
   porte les attributs `data-blok-c` / `data-blok-uid` dérivés de `_editable`.
   Un clic dans l'aperçu ouvre donc le bon bloc dans l'éditeur.
+- En local, l'iframe du Visual Editor exige HTTPS :
+  `LOCAL_HTTPS=TRUE npm run dev`. Le plugin `vite-plugin-mkcert` génère le
+  certificat ; l'ouvrir une fois dans un onglet pour l'accepter, puis pointer
+  l'environnement Storyblok vers `https://localhost:4321/`. Pour l'accueil,
+  mettre le **Real path** à `/`.
 - Si la protection des déploiements Vercel est activée, l'autoriser pour
   Storyblok ou utiliser un bypass de protection.
 - Le domaine de production `*.vercel.app` peut servir de vitrine, mais pas
@@ -140,7 +154,8 @@ Storyblok pour éviter les doublons.
 1. Pousser le projet sur un dépôt Git, l'importer dans Vercel.
 2. Ajouter la variable d'environnement **`STORYBLOK_TOKEN`** (token public de
    l'espace, lecture seule).
-3. Build : `npm run build`, sortie : `dist` (déjà dans `vercel.json`).
+3. Build : `npm run build`. Ne pas forcer `outputDirectory` : Vercel utilise
+   `dist` en SSG et `.vercel/output` en SSR via l'adaptateur.
 4. Variables **`IS_PREVIEW`** :
    - Production : `IS_PREVIEW=FALSE` → build statique, contenu publié.
    - Preview : `IS_PREVIEW=TRUE` → SSR via `@astrojs/vercel`, contenu Storyblok
