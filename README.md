@@ -99,21 +99,23 @@ Storyblok pour éviter les doublons.
 2. Ajouter la variable d'environnement **`STORYBLOK_TOKEN`** (token public de
    l'espace, lecture seule).
 3. Build : `npm run build`, sortie : `dist` (déjà dans `vercel.json`).
-4. Dans Storyblok, ajouter un webhook sur `story.published` vers un
+4. Variables optionnelles pour le formulaire : `RESEND_API_KEY`,
+   `CONTACT_FROM`, `CONTACT_TO`.
+5. Dans Storyblok, ajouter un webhook sur `story.published` vers un
    **Deploy Hook Vercel** pour reconstruire le site à chaque publication.
    Le site étant statique, c'est ce qui rend les modifications visibles.
-5. Rattacher le domaine `auraiastudio.fr`.
+6. Rattacher le domaine `auraiastudio.fr`.
 
 ## Points à valider
 
 - **Hébergement** : la carte « Hébergement statique » a été réécrite pour
   Vercel. L'ancienne mention O2Switch / 94 % d'énergie décarbonée n'est plus
   exacte et a été retirée. À valider avec Aurore.
-- **Formulaire de contact** : il n'y a pas de backend. Le formulaire ouvre le
-  logiciel de messagerie avec le destinataire, l'objet et le message
-  pré-remplis (`contact@auraiastudio.fr`, modifiable dans Storyblok). Pour un
-  envoi direct, brancher un endpoint (Resend, Postmark, etc.) et remplacer le
-  handler dans `Layout.astro`.
+- **Formulaire de contact** : une fonction Vercel (`api/contact.js`) envoie
+  le message via Resend si `RESEND_API_KEY` et `CONTACT_FROM` sont définis.
+  Sans configuration, le formulaire bascule sur un `mailto:` prérempli vers le
+  destinataire Storyblok (`contact@auraiastudio.fr` par défaut). À valider :
+  l'adresse de réception et le domaine d'envoi Resend.
 - **Cookies** : aucun script de mesure d'audience ni de publicité n'est chargé.
   La bannière Complianz de l'ancien site n'a donc pas été reprise.
 - **Images** : les originaux ont été normalisés (max 1600–2000 px, JPEG/PNG/WebP)

@@ -182,22 +182,41 @@ const jsonLd = {
       });
 
       const form = document.querySelector('[data-contact-form]');
-      form?.addEventListener('submit', (event) => {
+      form?.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(form);
         if (String(data.get('company') || '').trim()) return;
+
         const recipient = form.dataset.recipient || 'contact@auraiastudio.fr';
         const name = String(data.get('name') || '').trim();
         const email = String(data.get('email') || '').trim();
         const subject = String(data.get('subject') || 'Contact depuis le site').trim();
         const message = String(data.get('message') || '').trim();
+        const status = form.querySelector('[data-form-status]');
         const body = [
           `Nom : ${name}`,
           `E-mail : ${email}`,
           '',
           message,
         ].join('\n');
-        const status = form.querySelector('[data-form-status]');
+
+        if (status) status.textContent = 'Envoi en cours…';
+
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, subject, message, company: '' }),
+          });
+          if (response.ok) {
+            form.reset();
+            if (status) status.textContent = 'Message envoyé. Merci !';
+            return;
+          }
+        } catch {
+          // Static preview or network failure: fall back to the mail client.
+        }
+
         if (status) status.textContent = 'Votre logiciel de messagerie va s’ouvrir…';
         window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(`[Auraia] ${subject}`)}&body=${encodeURIComponent(body)}`;
       });
