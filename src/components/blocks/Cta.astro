@@ -17,26 +17,30 @@ const {
 const decorSrc = decor?.filename ? assetUrl(decor, 900, 'webp', 82) : '';
 ---
 
-<section class="section cta-section">
-  <div class="container">
-    <div class:list={['cta-band', 'grain', 'grain--soft', tone === 'ciel' && 'cta-band--ciel']}>
-      {decorSrc && (
-        <img
-          class="cta-band__decor"
-          src={decorSrc}
-          alt=""
-          width="590"
-          height="573"
-          loading="lazy"
-          decoding="async"
-        />
-      )}
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      {heading && <h2>{heading}</h2>}
-      {body && <div class="prose cta-band__body" set:html={renderMarkdown(body)} />}
-      <div class="btn-row cta-band__actions">
-        {primary_label && <Button href={primary_url} label={primary_label} variant="primary" />}
-        {secondary_label && <Button href={secondary_url} label={secondary_label} variant="ghost" />}
+<section class:list={['closing', tone === 'ciel' && 'closing--ciel']}>
+  <span class="closing__grain" aria-hidden="true"></span>
+  {decorSrc && (
+    <img
+      class="closing__decor"
+      src={decorSrc}
+      alt=""
+      width="590"
+      height="573"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+
+  <div class="container closing__inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <div class="closing__grid">
+      {heading && <h2 class="closing__title">{heading}</h2>}
+      <div class="closing__body">
+        {body && <div class="prose" set:html={renderMarkdown(body)} />}
+        <div class="btn-row closing__actions">
+          {primary_label && <Button href={primary_url} label={primary_label} variant="primary" />}
+          {secondary_label && <Button href={secondary_url} label={secondary_label} variant="ghost" />}
+        </div>
       </div>
     </div>
   </div>

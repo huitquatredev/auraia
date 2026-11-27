@@ -8,6 +8,7 @@ const {
   description = 'Auraia Studio accompagne les marques engagées avec une direction artistique et une communication éco-conçue, cohérente et porteuse de sens.',
   ogImage,
   noindex = false,
+  overlay = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
@@ -72,74 +73,91 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="site-logo" href="/" aria-label="Auraia Studio — accueil">
-          <img
-            src="/images/logo-auraia.jpg"
-            alt="Auraia — graphisme & communication durable"
-            width="560"
-            height="160"
-          />
+    <header class:list={['masthead', overlay && 'masthead--overlay']}>
+      <div class="container masthead__inner">
+        <a class="brand" href="/" aria-label="Auraia Studio — accueil">
+          <span class="brand__word">Auraia</span>
         </a>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          aria-label="Ouvrir le menu"
-          data-nav-toggle
+        <a
+          class="nav-word nav-word--portfolio"
+          href="/portfolio/"
+          aria-current={isCurrent('/portfolio/') ? 'page' : undefined}
         >
-          <span class="nav-toggle__label">Menu</span>
-          <span class="nav-toggle__icon" aria-hidden="true"></span>
-        </button>
+          portfolio
+        </a>
 
-        <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-nav>
-          <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="site-nav__meta">
-            <a href="https://www.instagram.com/auraia.studio/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.linkedin.com/in/mortieraurore/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://www.facebook.com/auraiastudio" target="_blank" rel="noopener">Facebook</a>
-          </div>
-        </nav>
+        <button class="nav-word nav-word--menu" type="button" data-menu-open aria-haspopup="dialog">
+          menu
+        </button>
       </div>
+
+      <dialog class="menu-dialog" data-menu aria-label="Menu">
+        <span class="menu-dialog__grain" aria-hidden="true"></span>
+        <div class="container menu-dialog__inner">
+          <div class="menu-dialog__top">
+            <a class="brand" href="/" aria-label="Auraia Studio — accueil">
+              <span class="brand__word">Auraia</span>
+            </a>
+            <button class="nav-word" type="button" data-menu-close>fermer</button>
+          </div>
+
+          <nav class="menu-dialog__nav" aria-label="Navigation principale">
+            <ul>
+              {nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div class="menu-dialog__foot">
+            <div>
+              <p class="eyebrow">Le studio</p>
+              <p>Direction artistique et design graphique<br />pour les marques et projets engagés.</p>
+            </div>
+            <div>
+              <p class="eyebrow">Rester en lien</p>
+              <p>
+                <a href="https://www.instagram.com/auraia.studio/" target="_blank" rel="noopener">Instagram</a><br />
+                <a href="https://www.linkedin.com/in/mortieraurore/" target="_blank" rel="noopener">LinkedIn</a><br />
+                <a href="https://www.facebook.com/auraiastudio" target="_blank" rel="noopener">Facebook</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </header>
 
     <main id="contenu">
       <slot />
     </main>
 
-    <footer class="site-footer grain grain--soft">
+    <footer class="colophon">
       <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="footer-mark" href="/" aria-label="Auraia Studio — accueil">Auraia</a>
-            <p class="footer-tagline">graphisme &amp; communication durable</p>
-            <p class="footer-intro">
+        <div class="colophon__grid">
+          <div class="colophon__brand">
+            <a class="brand__word" href="/" aria-label="Auraia Studio — accueil">Auraia</a>
+            <p class="colophon__tagline">graphisme &amp; communication durable</p>
+            <p class="colophon__intro">
               Studio de direction artistique et de design graphique engagé
               dans une pratique plus consciente du vivant.
             </p>
           </div>
 
-          <div class="footer-col">
+          <nav class="colophon__nav" aria-label="Liens du studio">
             <p class="eyebrow">Le studio</p>
             <ul>
               {nav.map((item) => (
                 <li><a href={item.href}>{item.label}</a></li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div class="footer-col">
+          <div class="colophon__social">
             <p class="eyebrow">Rester en lien</p>
             <ul>
               <li><a href="https://www.instagram.com/auraia.studio/" target="_blank" rel="noopener">Instagram</a></li>
@@ -149,7 +167,7 @@ const jsonLd = {
           </div>
         </div>
 
-        <div class="site-footer__bottom">
+        <div class="colophon__bottom">
           <span>© 2026 Auraia Studio</span>
           <span>Site éco-conçu · Astro &amp; Storyblok</span>
         </div>
@@ -157,31 +175,25 @@ const jsonLd = {
     </footer>
 
     <script>
-      const toggle = document.querySelector('[data-nav-toggle]');
-      const navPanel = document.querySelector('[data-nav]');
-      const label = toggle?.querySelector('.nav-toggle__label');
+      const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+      const open = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+      const close = document.querySelector<HTMLButtonElement>('[data-menu-close]');
 
-      function setNav(open) {
-        if (!toggle || !navPanel) return;
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-        document.documentElement.classList.toggle('nav-open', open);
-        if (label) label.textContent = open ? 'Fermer' : 'Menu';
-      }
+      const setScroll = (locked: boolean) => {
+        document.documentElement.classList.toggle('menu-open', locked);
+        document.documentElement.style.overflow = locked ? 'hidden' : '';
+      };
 
-      toggle?.addEventListener('click', () => {
-        setNav(toggle.getAttribute('aria-expanded') !== 'true');
+      open?.addEventListener('click', () => {
+        menu?.showModal();
+        setScroll(true);
       });
 
-      navPanel?.addEventListener('click', (event) => {
-        if (event.target.closest('a')) setNav(false);
-      });
+      close?.addEventListener('click', () => menu?.close());
+      menu?.addEventListener('close', () => setScroll(false));
+      menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
 
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') setNav(false);
-      });
-
-      const form = document.querySelector('[data-contact-form]');
+      const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
       form?.addEventListener('submit', async (event) => {
         event.preventDefault();
         const data = new FormData(form);
@@ -192,13 +204,8 @@ const jsonLd = {
         const email = String(data.get('email') || '').trim();
         const subject = String(data.get('subject') || 'Contact depuis le site').trim();
         const message = String(data.get('message') || '').trim();
-        const status = form.querySelector('[data-form-status]');
-        const body = [
-          `Nom : ${name}`,
-          `E-mail : ${email}`,
-          '',
-          message,
-        ].join('\n');
+        const status = form.querySelector<HTMLElement>('[data-form-status]');
+        const body = [`Nom : ${name}`, `E-mail : ${email}`, '', message].join('\n');
 
         if (status) status.textContent = 'Envoi en cours…';
 

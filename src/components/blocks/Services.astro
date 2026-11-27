@@ -2,62 +2,65 @@
 import Media from '../Media.astro';
 import { renderMarkdown } from '../../lib/storyblok.js';
 
-const { eyebrow, heading, intro, layout = 'cards', items = [] } = Astro.props;
+const { eyebrow, heading, intro, items = [] } = Astro.props;
+const TitleTag = heading ? 'h3' : 'h2';
 ---
 
-<section class:list={['section', 'services', `services--${layout}`]}>
+<section class="section services">
   <div class="container">
     {(eyebrow || heading || intro) && (
       <header class="section-head">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-        {heading && <h2>{heading}</h2>}
-        {intro && <div class="prose section-head__intro" set:html={renderMarkdown(intro)} />}
+        <div class="section-head__title">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          {heading && <h2>{heading}</h2>}
+        </div>
+        {intro && (
+          <div class="section-head__text">
+            <div class="prose" set:html={renderMarkdown(intro)} />
+          </div>
+        )}
       </header>
     )}
 
-    {layout === 'cards' ? (
-      <div class="services__grid">
-        {items.map((item) => (
-          <article class="card--service">
-            {item.icon && (
-              <Media
-                asset={item.icon}
-                alt=""
-                widths={[120, 240]}
-                sizes="120px"
-                width={240}
-                height={240}
-                fit="contain"
-                fallback="png"
-                quality={82}
-                pictureClass="card--service__picture"
-                class="card--service__icon"
-              />
+    <ul class="service-list">
+      {items.map((item, index) => (
+        <li class="service-row">
+          <div class="service-row__head">
+            <div class="service-row__mark">
+              {item.icon ? (
+                <Media
+                  asset={item.icon}
+                  alt=""
+                  widths={[96, 192]}
+                  sizes="56px"
+                  width={192}
+                  height={192}
+                  fit="contain"
+                  fallback="png"
+                  quality={82}
+                  class="service-row__icon"
+                />
+              ) : (
+                <span class="service-row__num">{String(index + 1).padStart(2, '0')}</span>
+              )}
+            </div>
+            <TitleTag class="service-row__name">{item.title}</TitleTag>
+          </div>
+
+          <div class="service-row__body">
+            {item.text && <div class="prose service-row__text" set:html={renderMarkdown(item.text)} />}
+            {item.details && (
+              <div class="service-row__details prose" set:html={renderMarkdown(item.details)} />
             )}
-            <h3>{item.title}</h3>
-            {item.text && <p>{item.text}</p>}
-            {item.link_label && (
-              <a class="link-arrow" href={item.link_url}>{item.link_label}</a>
-            )}
-          </article>
-        ))}
-      </div>
-    ) : (
-      <div class="services__list">
-        {items.map((item) => (
-          <article class="service-panel">
-            <h2>{item.title}</h2>
-            {item.text && <p class="service-panel__text">{item.text}</p>}
-            {item.details && <div class="prose service-panel__details" set:html={renderMarkdown(item.details)} />}
             {(item.link_label || item.link_label_2) && (
-              <div class="service-panel__links">
+              <div class="service-row__links">
                 {item.link_label && <a class="link-arrow" href={item.link_url}>{item.link_label}</a>}
                 {item.link_label_2 && <a class="link-arrow" href={item.link_url_2}>{item.link_label_2}</a>}
               </div>
             )}
-          </article>
-        ))}
-      </div>
-    )}
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

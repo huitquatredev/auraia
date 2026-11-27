@@ -1,3 +1,9 @@
+> **Note de refonte.** La composition des pages du site suit désormais une
+> direction hybride inspirée d'Aubergine (navigation éditoriale, hero plein
+> cadre, grands titres, listes, bandeaux). Les fondamentaux de ce document
+> restent la référence : palette, Nohemi + Gambetta, grain, boutons, arrondis,
+> accessibilité et sobriété.
+
 # Auraia — Système Aura
 
 Design system du studio Auraia · v1.0 · novembre 2026

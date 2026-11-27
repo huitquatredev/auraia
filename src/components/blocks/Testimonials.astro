@@ -4,26 +4,33 @@ import Media from '../Media.astro';
 const { heading, items = [] } = Astro.props;
 ---
 
-<section class="section testimonials-section">
+<section class="section voices-section">
   <div class="container">
-    {heading && <h2 class="testimonials__heading">{heading}</h2>}
-    <div class="testimonials">
+    {heading && (
+      <header class="section-head">
+        <div class="section-head__title">
+          <h2>{heading}</h2>
+        </div>
+      </header>
+    )}
+
+    <div class="voices">
       {items.map((item) => (
-        <figure class="testimonial">
+        <figure class="voice">
           {item.logo && (
             <Media
               asset={item.logo}
               alt={item.logo_alt}
               widths={[160, 320]}
-              sizes="160px"
+              sizes="128px"
               width={240}
               height={140}
               fit="contain"
               quality={84}
-              class="testimonial__logo"
+              class="voice__logo"
             />
           )}
-          <blockquote class="quote testimonial__quote">
+          <blockquote class="quote">
             <p class="quote__text">{item.quote}</p>
             <footer class="quote__source">
               <strong>{item.name}</strong>

@@ -4,21 +4,32 @@ import { renderMarkdown } from '../../lib/storyblok.js';
 const { eyebrow, heading, intro, items = [], outro } = Astro.props;
 ---
 
-<section class="section engagements-section">
+<section class="section values-section">
   <div class="container">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    {heading && <h2>{heading}</h2>}
-    {intro && <div class="prose engagements__intro" set:html={renderMarkdown(intro)} />}
+    {(eyebrow || heading || intro) && (
+      <header class="section-head">
+        <div class="section-head__title">
+          {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+          {heading && <h2>{heading}</h2>}
+        </div>
+        {intro && (
+          <div class="section-head__text">
+            <div class="prose" set:html={renderMarkdown(intro)} />
+          </div>
+        )}
+      </header>
+    )}
 
-    <div class="engagements-grid">
-      {items.map((item) => (
-        <article class="engagement-card">
+    <div class="values">
+      {items.map((item, index) => (
+        <article class="value">
+          <span class="value__index">{String(index + 1).padStart(2, '0')}</span>
           <h3>{item.title}</h3>
           <div class="prose" set:html={renderMarkdown(item.body)} />
         </article>
       ))}
     </div>
 
-    {outro && <div class="prose engagements__outro" set:html={renderMarkdown(outro)} />}
+    {outro && <div class="prose values__outro" set:html={renderMarkdown(outro)} />}
   </div>
 </section>

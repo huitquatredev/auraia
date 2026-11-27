@@ -6,15 +6,22 @@ const { eyebrow, heading, body, tone = 'paper', align = 'left', cta_label, cta_u
 const toneClass = tone === 'ciel' ? 'section--ciel' : tone === 'nuit' ? 'section--nuit' : '';
 ---
 
-<section class:list={['section', 'text-section', toneClass, align === 'center' && 'text-section--center']}>
+<section class:list={['section', 'text-block', toneClass, align === 'center' && 'text-block--center']}>
   <div class="container">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    {heading && <h2>{heading}</h2>}
-    {body && <div class="prose text-section__body" set:html={renderMarkdown(body)} />}
-    {cta_label && (
-      <div class="text-section__action">
-        <Button href={cta_url} label={cta_label} variant={tone === 'nuit' ? 'ghost' : 'secondary'} />
+    <div class="text-block__grid">
+      <div class="text-block__head">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {heading && <h2>{heading}</h2>}
       </div>
-    )}
+
+      <div class="text-block__body">
+        {body && <div class="prose" set:html={renderMarkdown(body)} />}
+        {cta_label && (
+          <div class="text-block__action">
+            <Button href={cta_url} label={cta_label} variant={tone === 'nuit' ? 'ghost' : 'secondary'} />
+          </div>
+        )}
+      </div>
+    </div>
   </div>
 </section>

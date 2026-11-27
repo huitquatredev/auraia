@@ -22,43 +22,51 @@ const isDecor = image_size === 'decor';
 const creditIsLink = /aurélie stella/i.test(credit || '');
 ---
 
-<section class:list={['section', 'split-section', toneClass]}>
-  <div class:list={['container', 'split', image_side === 'right' && 'split--right', isDecor && 'split--decor']}>
-    {image && (
-      <figure class:list={['split__figure', isDecor && 'split__figure--decor']}>
-        <Media
-          asset={image}
-          alt={image_alt}
-          widths={isDecor ? [300, 525] : [400, 600, 800]}
-          sizes={isDecor ? 'min(60vw, 220px)' : '(min-width: 1240px) 390px, (min-width: 900px) 38vw, 100vw'}
-          width={isDecor ? 525 : 800}
-          height={isDecor ? 769 : 1000}
-          fit={isDecor ? 'contain' : 'cover'}
-          fallback={isDecor ? 'png' : 'jpeg'}
-          quality={isDecor ? 84 : 80}
-          class={isDecor ? 'split__decor' : 'split__img'}
-        />
-        {credit && (
-          <figcaption class="caption split__credit">
-            {creditIsLink ? (
-              <a href="https://www.aureliestella.fr/" target="_blank" rel="noopener">{credit}</a>
-            ) : (
-              credit
-            )}
-          </figcaption>
-        )}
-      </figure>
-    )}
-
-    <div class="split__copy">
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      {heading && <h2>{heading}</h2>}
-      {body && <div class="prose" set:html={renderMarkdown(body)} />}
-      {cta_label && (
-        <div class="split__action">
-          <Button href={cta_url} label={cta_label} variant={tone === 'nuit' ? 'ghost' : 'secondary'} />
-        </div>
+<section class:list={['section', 'editorial-section', toneClass]}>
+  <div class="container">
+    <div
+      class:list={[
+        'editorial__grid',
+        image_side === 'right' && 'editorial--reverse',
+        isDecor && 'editorial--decor',
+      ]}
+    >
+      {image && (
+        <figure class:list={['editorial__figure', isDecor && 'editorial__figure--decor']}>
+          <Media
+            asset={image}
+            alt={image_alt}
+            widths={isDecor ? [300, 525] : [400, 600, 800]}
+            sizes={isDecor ? 'min(60vw, 300px)' : '(min-width: 1240px) 620px, (min-width: 900px) 48vw, 100vw'}
+            width={isDecor ? 525 : 800}
+            height={isDecor ? 769 : 1000}
+            fit={isDecor ? 'contain' : 'cover'}
+            fallback={isDecor ? 'png' : 'jpeg'}
+            quality={isDecor ? 84 : 80}
+            class={isDecor ? 'editorial__decor' : 'editorial__media'}
+          />
+          {credit && (
+            <figcaption class="caption editorial__credit">
+              {creditIsLink ? (
+                <a href="https://www.aureliestella.fr/" target="_blank" rel="noopener">{credit}</a>
+              ) : (
+                credit
+              )}
+            </figcaption>
+          )}
+        </figure>
       )}
+
+      <div class="editorial__copy">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {heading && <h2>{heading}</h2>}
+        {body && <div class="editorial__body" set:html={renderMarkdown(body)} />}
+        {cta_label && (
+          <div class="editorial__action">
+            <Button href={cta_url} label={cta_label} variant={tone === 'nuit' ? 'ghost' : 'secondary'} />
+          </div>
+        )}
+      </div>
     </div>
   </div>
 </section>

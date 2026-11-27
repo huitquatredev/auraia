@@ -14,6 +14,17 @@ Storyblok, images optimisées par le Storyblok Image Service, déploiement Verce
 - Le design system est dans `design-system/` ; le site en reprend les tokens,
   composants et le grain.
 
+## Direction visuelle
+
+La composition vient d'**Aubergine** (Lexington) : navigation éditoriale à trois
+mots, hero plein cadre, sections en 12 colonnes, très grands titres, listes de
+services à filets, images larges, bandeaux pleine largeur et footer clair.
+
+L'identité reste **Aura** : papier chaud, encre, orange/ambre/ciel/nuit,
+Nohemi + Gambetta, grain, images et cartes arrondies, boutons Osmo 097. Pas de
+Lenis, de GSAP ni de carrousel automatique : la sobriété et les règles de
+mouvement Aura restent prioritaires.
+
 ## Démarrage
 
 ```bash

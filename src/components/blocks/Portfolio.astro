@@ -2,35 +2,37 @@
 import Media from '../Media.astro';
 import { renderMarkdown } from '../../lib/storyblok.js';
 
-const { intro, categories = [] } = Astro.props;
+const { categories = [] } = Astro.props;
 const isExternal = (url) => /^https?:\/\//.test(url || '');
 ---
 
-<section class="section portfolio-section">
+<section class="section portfolio">
   <div class="container">
-    {intro && <div class="prose portfolio__intro" set:html={renderMarkdown(intro)} />}
-
     {categories.map((category) => (
-      <section class="portfolio-category" id={category.anchor}>
-        <header class="portfolio-category__head">
-          {category.icon && (
-            <Media
-              asset={category.icon}
-              alt=""
-              widths={[80, 160]}
-              sizes="64px"
-              width={128}
-              height={128}
-              fit="contain"
-              fallback="png"
-              quality={84}
-              class="portfolio-category__icon"
-            />
-          )}
-          <div>
+      <section class="category" id={category.anchor}>
+        <header class="category__head">
+          <div class="category__head-main">
+            {category.icon && (
+              <Media
+                asset={category.icon}
+                alt=""
+                widths={[80, 160]}
+                sizes="56px"
+                width={112}
+                height={112}
+                fit="contain"
+                fallback="png"
+                quality={84}
+                class="category__icon"
+              />
+            )}
             <h2>{category.title}</h2>
-            {category.intro && <div class="prose" set:html={renderMarkdown(category.intro)} />}
           </div>
+          {category.intro && (
+            <div class="category__intro">
+              <div class="prose" set:html={renderMarkdown(category.intro)} />
+            </div>
+          )}
         </header>
 
         <div class="projects">
@@ -39,10 +41,11 @@ const isExternal = (url) => /^https?:\/\//.test(url || '');
             const layout = count === 1 ? 'one' : count === 2 ? 'two' : 'three';
             const sizes =
               count === 1
-                ? '(min-width: 1240px) 1200px, 100vw'
+                ? '(min-width: 1240px) 1240px, 100vw'
                 : count === 2
-                  ? '(min-width: 1240px) 580px, (min-width: 900px) 50vw, 100vw'
-                  : '(min-width: 1240px) 390px, (min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw';
+                  ? '(min-width: 1240px) 610px, (min-width: 900px) 50vw, 100vw'
+                  : '(min-width: 1240px) 400px, (min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw';
+
             return (
               <article class="project">
                 {count > 0 && (
@@ -55,7 +58,7 @@ const isExternal = (url) => /^https?:\/\//.test(url || '');
                           widths={[400, 700, 1000, 1400]}
                           sizes={sizes}
                           width={layout === 'one' ? 1600 : 1200}
-                          height={layout === 'one' ? 900 : 1200}
+                          height={layout === 'one' ? 900 : 900}
                           fit="cover"
                           quality={78}
                           class="project__img"
@@ -66,18 +69,20 @@ const isExternal = (url) => /^https?:\/\//.test(url || '');
                 )}
 
                 <div class="project__head">
-                  <h3>{project.name}</h3>
-                  {project.intro && <div class="prose project__intro" set:html={renderMarkdown(project.intro)} />}
-                  {project.url && (
-                    <a
-                      class="link-arrow project__link"
-                      href={project.url}
-                      target={isExternal(project.url) ? '_blank' : undefined}
-                      rel={isExternal(project.url) ? 'noopener' : undefined}
-                    >
-                      {project.url_label || 'Voir le site'}
-                    </a>
-                  )}
+                  <h3 class="project__title">{project.name}</h3>
+                  <div class="project__intro">
+                    {project.intro && <div class="prose" set:html={renderMarkdown(project.intro)} />}
+                    {project.url && (
+                      <a
+                        class="link-arrow project__link"
+                        href={project.url}
+                        target={isExternal(project.url) ? '_blank' : undefined}
+                        rel={isExternal(project.url) ? 'noopener' : undefined}
+                      >
+                        {project.url_label || 'Voir le site'}
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 {(project.axis || project.intentions || project.choices) && (
@@ -103,7 +108,9 @@ const isExternal = (url) => /^https?:\/\//.test(url || '');
                   </div>
                 )}
 
-                {project.body && <div class="prose project__body" set:html={renderMarkdown(project.body)} />}
+                {project.body && (
+                  <div class="prose project__body" set:html={renderMarkdown(project.body)} />
+                )}
               </article>
             );
           })}
