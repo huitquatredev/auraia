@@ -481,11 +481,12 @@ h4 {
 .page-intro__title {
   max-width: 18ch;
   margin-block-start: 0.35rem;
-  font-size: var(--text-page);
+  font-size: min(var(--text-page), 9.2vw);
   font-weight: var(--weight-semibold);
   line-height: 0.95;
   letter-spacing: -0.04em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .page-intro__lead .prose {
@@ -1409,6 +1410,20 @@ h4 {
   gap: 2rem;
 }
 
+/* 12 colonnes + 11 gouttières de 2rem dépassent la largeur utile sous ~430 px.
+   On réduit uniquement l'écart horizontal pour éviter tout scroll latéral. */
+.page-intro__grid,
+.section-head,
+.text-block__grid,
+.service-row,
+.editorial__grid,
+.closing__grid,
+.category__head,
+.project__head,
+.colophon__grid {
+  column-gap: min(2rem, 5vw);
+}
+
 .colophon__brand {
   grid-column: 1 / span 6;
 }
@@ -1645,6 +1660,12 @@ h4 {
 }
 
 @media (max-width: 640px) {
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
   .masthead__inner {
     grid-template-columns: 1fr auto;
   }
